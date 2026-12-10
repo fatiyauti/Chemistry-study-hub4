@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Study Hub — Kimia Dasar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+  background:linear-gradient(160deg,#050D1C 0%,#0B1D3A 55%,#061426 100%);
+  background-attachment:fixed;color:#F0F9FF;min-height:100vh;
+  overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+.bg-glow{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0}
+.g1{width:560px;height:560px;background:#0ea5e9;top:-200px;left:-160px;opacity:.35}
+.g2{width:520px;height:520px;background:#1d4ed8;bottom:-220px;right:-160px;opacity:.30}
+.g3{width:420px;height:420px;background:#0891b2;top:45%;left:55%;opacity:.16}
+
+.sidebar{
+  position:fixed;top:0;left:0;width:272px;height:100vh;
+  background:rgba(10,25,50,.74);backdrop-filter:blur(18px);
+  border-right:1px solid rgba(56,189,248,.25);
+  padding:26px 18px;z-index:60;display:flex;flex-direction:column;gap:22px;
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+  box-shadow:4px 0 48px rgba(2,8,23,.65);overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{
+  width:48px;height:48px;flex:0 0 48px;border-radius:14px;
+  background:linear-gradient(135deg,#0284C7,#38BDF8);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  box-shadow:0 8px 24px rgba(2,132,199,.55),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.brand h1{font-size:1rem;line-height:1.25;font-weight:800}
+.brand p{font-size:.68rem;color:#7DD3FC;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+nav{display:flex;flex-direction:column;gap:7px}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;
+  border-radius:14px;background:transparent;border:1px solid transparent;
+  color:#BAE6FD;font-size:.92rem;font-weight:600;cursor:pointer;text-align:left;
+  transition:all .25s;font-family:inherit;
+}
+.nav-btn:hover{background:rgba(56,189,248,.10);color:#F0F9FF;border-color:rgba(56,189,248,.22)}
+.nav-btn.active{
+  background:linear-gradient(135deg,rgba(2,132,199,.95),rgba(56,189,248,.8));
+  color:#fff;border-color:rgba(125,211,252,.65);
+  box-shadow:0 8px 26px rgba(2,132,199,.5),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.sidebar-foot{
+  margin-top:auto;font-size:.7rem;color:rgba(186,230,253,.55);
+  text-align:center;padding-top:14px;border-top:1px solid rgba(56,189,248,.15);letter-spacing:.05em;
+}
+.menu-toggle{
+  display:none;position:fixed;top:16px;left:16px;z-index:80;width:46px;height:46px;
+  border-radius:14px;background:rgba(15,38,74,.9);backdrop-filter:blur(12px);
+  border:1px solid rgba(56,189,248,.4);color:#BAE6FD;font-size:1.25rem;cursor:pointer;
+  align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(2,8,23,.6);
+}
+.overlay{display:none;position:fixed;inset:0;background:rgba(2,8,23,.65);z-index:55}
+.overlay.show{display:block}
+
+.main{margin-left:272px;padding:34px 36px 70px;position:relative;z-index:2;max-width:1420px}
+.page{display:none;animation:fadeUp .42s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-head{margin-bottom:26px}
+.page-head h2{
+  font-size:1.85rem;font-weight:800;letter-spacing:-.01em;
+  background:linear-gradient(120deg,#F0F9FF 20%,#7DD3FC 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.page-head p{color:#93C5FD;font-size:.93rem;margin-top:6px}
+
+.card{
+  background:rgba(15,38,74,.65);backdrop-filter:blur(14px);
+  border:1px solid rgba(56,189,248,.35);border-radius:20px;padding:22px 24px;
+  position:relative;overflow:hidden;margin-bottom:20px;
+  box-shadow:0 10px 44px rgba(2,8,23,.5),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.card::before{
+  content:'';position:absolute;top:-70%;left:-20%;width:85%;height:130%;
+  background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.16),transparent 68%);
+  pointer-events:none;
+}
+.card>*{position:relative;z-index:1}
+.card.shiny::after{
+  content:'';position:absolute;top:0;left:-160%;width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(186,230,253,.16),transparent);
+  transform:skewX(-20deg);transition:left .75s ease;pointer-events:none;
+}
+.card.shiny:hover::after{left:170%}
+
+.hero{padding:40px 36px;background:linear-gradient(135deg,rgba(2,132,199,.28),rgba(15,38,74,.7) 55%,rgba(56,189,248,.16))}
+.hero h2{font-size:2rem;font-weight:800;margin-bottom:12px;line-height:1.25}
+.hero h2 span{background:linear-gradient(120deg,#38BDF8,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#BAE6FD;max-width:680px;font-size:.96rem;margin-bottom:22px}
+
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.feature{cursor:pointer;transition:transform .28s,box-shadow .28s,border-color .28s;padding:24px 22px}
+.feature:hover{transform:translateY(-6px);border-color:rgba(125,211,252,.7);box-shadow:0 18px 48px rgba(2,132,199,.4)}
+.feature .ico{
+  width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(2,132,199,.55),rgba(56,189,248,.35));
+  border:1px solid rgba(125,211,252,.4);box-shadow:0 6px 20px rgba(2,132,199,.35),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.feature h3{font-size:1.02rem;margin-bottom:7px;color:#F0F9FF}
+.feature p{font-size:.85rem;color:#93C5FD;line-height:1.55}
+
+.btn{
+  background:linear-gradient(135deg,#0284C7,#38BDF8);color:#fff;border:none;border-radius:13px;
+  padding:13px 26px;font-weight:700;cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 8px 24px rgba(2,132,199,.45),inset 0 1px 0 rgba(255,255,255,.32);
+  transition:transform .2s,box-shadow .2s,filter .2s;font-family:inherit;font-size:.94rem;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(56,189,248,.5);filter:brightness(1.06)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(15,38,74,.7);border:1px solid rgba(56,189,248,.4);color:#BAE6FD;box-shadow:none}
+.btn.ghost:hover{background:rgba(56,189,248,.15);color:#F0F9FF}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{
+  padding:10px 18px;border-radius:999px;cursor:pointer;
+  background:rgba(15,38,74,.6);border:1px solid rgba(56,189,248,.25);
+  color:#BAE6FD;font-weight:600;font-size:.85rem;transition:all .25s;font-family:inherit;
+}
+.tab:hover{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.45)}
+.tab.active{
+  background:linear-gradient(135deg,#0284C7,#38BDF8);color:#fff;border-color:rgba(125,211,252,.75);
+  box-shadow:0 0 22px rgba(56,189,248,.55),inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.mat-panel{display:none}
+.mat-panel.active{display:block;animation:fadeUp .35s ease}
+.mat-block{margin-bottom:26px}
+.mat-block:last-child{margin-bottom:0}
+.mat-block h3{
+  font-size:1.15rem;color:#7DD3FC;margin-bottom:12px;padding-bottom:9px;
+  border-bottom:1px solid rgba(56,189,248,.22);
+}
+.mat-block h4{font-size:1rem;color:#BAE6FD;margin:18px 0 9px;font-weight:700}
+.mat-block p{color:#DBEAFE;font-size:.93rem;margin-bottom:11px}
+.mat-block ul,.mat-block ol{margin:0 0 14px 20px}
+.mat-block li{color:#DBEAFE;font-size:.92rem;margin-bottom:7px;line-height:1.65}
+.mat-block b{color:#F0F9FF}
+.mat-block code{
+  background:rgba(2,132,199,.25);padding:2px 8px;border-radius:7px;color:#7DD3FC;
+  font-family:Consolas,monospace;font-size:.88em;border:1px solid rgba(56,189,248,.25);
+}
+.formula{
+  background:linear-gradient(135deg,rgba(2,132,199,.25),rgba(56,189,248,.1));
+  border-left:3px solid #38BDF8;border-radius:0 14px 14px 0;padding:14px 18px;margin:12px 0;
+  font-family:Consolas,monospace;color:#E0F2FE;font-size:.94rem;line-height:1.9;
+}
+.remember{
+  background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(15,38,74,.5));
+  border:1px dashed rgba(125,211,252,.5);border-radius:16px;padding:18px 22px;
+}
+.remember h4{color:#7DD3FC;margin-bottom:10px;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+table.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88rem;display:block;overflow-x:auto}
+table.tbl th,table.tbl td{padding:11px 14px;border-bottom:1px solid rgba(56,189,248,.18);text-align:left}
+table.tbl th{color:#7DD3FC;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;white-space:nowrap}
+table.tbl td{color:#DBEAFE}
+table.tbl tbody tr:hover td{background:rgba(56,189,248,.07)}
+.example{background:rgba(5,15,32,.55);border:1px solid rgba(56,189,248,.2);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.example .ex-title{color:#7DD3FC;font-weight:700;font-size:.86rem;margin-bottom:8px}
+.example p{margin-bottom:7px;font-size:.9rem;color:#DBEAFE}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:16px}
+.field label{display:block;font-size:.78rem;color:#7DD3FC;font-weight:700;margin-bottom:6px;letter-spacing:.03em}
+input,select{
+  width:100%;padding:12px 14px;border-radius:12px;background:rgba(5,15,32,.7);
+  border:1px solid rgba(56,189,248,.28);color:#F0F9FF;font-family:inherit;font-size:.92rem;
+  outline:none;transition:all .2s;
+}
+input::placeholder{color:rgba(186,230,253,.3)}
+input:focus,select:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.18);background:rgba(5,15,32,.92)}
+select option,select optgroup{background:#0B1D3A;color:#F0F9FF}
+.calc-desc{
+  color:#93C5FD;font-size:.86rem;margin-top:12px;padding:11px 16px;border-radius:12px;
+  background:rgba(2,132,199,.12);border:1px solid rgba(56,189,248,.2);font-family:Consolas,monospace;
+}
+.step{border-left:3px solid #38BDF8;padding:12px 16px;margin-bottom:12px;background:rgba(2,132,199,.1);border-radius:0 13px 13px 0}
+.step h5{color:#7DD3FC;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;font-weight:800}
+.step p{color:#E0F2FE;font-size:.9rem;line-height:1.85;font-family:Consolas,monospace;word-break:break-word}
+.result-box{
+  background:linear-gradient(135deg,rgba(2,132,199,.38),rgba(56,189,248,.18));
+  border:1px solid rgba(125,211,252,.55);border-radius:18px;padding:22px;text-align:center;margin-top:14px;
+  box-shadow:0 0 36px rgba(56,189,248,.28),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.result-box .lbl{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:#7DD3FC;margin-bottom:8px;font-weight:700}
+.result-box .val{font-size:1.7rem;font-weight:800;color:#F0F9FF;text-shadow:0 0 26px rgba(56,189,248,.8);word-break:break-word}
+.err{background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.5);color:#FCA5A5;padding:12px 16px;border-radius:12px;font-size:.88rem;margin-top:14px}
+
+.case-head{display:flex;align-items:center;gap:13px;margin-bottom:16px;flex-wrap:wrap}
+.case-num{
+  width:42px;height:42px;flex:0 0 42px;border-radius:13px;
+  background:linear-gradient(135deg,#0284C7,#38BDF8);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.05rem;box-shadow:0 6px 20px rgba(2,132,199,.5),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.case-head h3{font-size:1.05rem;color:#F0F9FF}
+.case-head .sub{font-size:.74rem;color:#7DD3FC;letter-spacing:.06em;text-transform:uppercase}
+.case-part{margin-top:16px}
+.case-part h4{font-size:.8rem;color:#7DD3FC;text-transform:uppercase;letter-spacing:.09em;margin-bottom:9px;font-weight:800}
+.case-part p{color:#DBEAFE;font-size:.91rem;margin-bottom:9px}
+.case-part ul{margin-left:19px}
+.case-part li{color:#DBEAFE;font-size:.9rem;margin-bottom:6px}
+.conclusion{
+  background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(56,189,248,.1));
+  border:1px solid rgba(52,211,153,.38);border-radius:14px;padding:15px 18px;margin-top:16px;
+}
+.conclusion h4{color:#6EE7B7;font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}
+.conclusion p{color:#D1FAE5;font-size:.9rem;margin:0}
+
+.quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.quiz-progress-bar{flex:1;height:9px;border-radius:999px;background:rgba(5,15,32,.8);overflow:hidden;border:1px solid rgba(56,189,248,.2);min-width:120px}
+.quiz-progress-bar div{height:100%;border-radius:999px;background:linear-gradient(90deg,#0284C7,#38BDF8);transition:width .4s ease;box-shadow:0 0 14px rgba(56,189,248,.75)}
+.quiz-progress span{font-size:.8rem;color:#7DD3FC;font-weight:700;white-space:nowrap}
+.quiz-topic{
+  display:inline-block;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#7DD3FC;
+  background:rgba(2,132,199,.22);border:1px solid rgba(56,189,248,.3);
+  padding:5px 13px;border-radius:999px;margin-bottom:14px;font-weight:700;
+}
+.quiz-q{font-size:1.05rem;color:#F0F9FF;margin-bottom:18px;line-height:1.65;font-weight:600}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:14px 17px;
+  border-radius:14px;cursor:pointer;background:rgba(5,15,32,.55);
+  border:1px solid rgba(56,189,248,.22);color:#DBEAFE;font-size:.92rem;font-family:inherit;
+  transition:all .2s;line-height:1.5;
+}
+.quiz-opt:hover:not(.disabled){background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.55)}
+.quiz-opt.disabled{cursor:default}
+.opt-letter{
+  width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:rgba(2,132,199,.35);
+  border:1px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.83rem;color:#7DD3FC;
+}
+.quiz-opt.correct{background:rgba(16,185,129,.2);border-color:rgba(52,211,153,.7)}
+.quiz-opt.correct .opt-letter{background:rgba(16,185,129,.55);color:#fff}
+.quiz-opt.wrong{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.65)}
+.quiz-opt.wrong .opt-letter{background:rgba(220,38,38,.55);color:#fff}
+.feedback{margin-top:18px;padding:16px 19px;border-radius:15px;font-size:.9rem}
+.feedback.ok{background:rgba(16,185,129,.13);border:1px solid rgba(52,211,153,.42)}
+.feedback.no{background:rgba(220,38,38,.12);border:1px solid rgba(248,113,113,.42)}
+.feedback b{display:block;margin-bottom:8px;font-size:.94rem}
+.feedback.ok b{color:#6EE7B7}
+.feedback.no b{color:#FCA5A5}
+.feedback p{color:#DBEAFE;line-height:1.7;margin:0}
+.score-ring{
+  width:160px;height:160px;border-radius:50%;margin:0 auto 22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:conic-gradient(#38BDF8 var(--p,0%),rgba(5,15,32,.85) 0);
+  position:relative;box-shadow:0 0 44px rgba(56,189,248,.45);
+}
+.score-ring::after{content:'';position:absolute;inset:13px;border-radius:50%;background:rgba(11,29,58,.96);border:1px solid rgba(56,189,248,.3)}
+.score-ring .num,.score-ring .lbl{position:relative;z-index:1}
+.score-ring .num{font-size:2.2rem;font-weight:800;color:#F0F9FF}
+.score-ring .lbl{font-size:.7rem;color:#7DD3FC;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:82px 16px 60px}
+  .menu-toggle{display:flex}
+  .hero{padding:28px 22px}
+  .hero h2{font-size:1.5rem}
+  .page-head h2{font-size:1.45rem}
+  .card{padding:18px;border-radius:17px}
+  .result-box .val{font-size:1.4rem}
+  .calc-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .tab{padding:8px 13px;font-size:.78rem}
+  .btn{padding:11px 18px;font-size:.88rem}
+  .quiz-q{font-size:.97rem}
+  .score-ring{width:136px;height:136px}
+  .score-ring .num{font-size:1.85rem}
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#050D1C}
+::-webkit-scrollbar-thumb{background:rgba(56,189,248,.35);border-radius:99px}
+</style>
+</head>
+<body>
+
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
+<div class="bg-glow g3"></div>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">⚗</div>
+    <div>
+      <h1>Chemistry<br>Study Hub</h1>
+      <p>Kimia Dasar • UAS</p>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" data-page="home">🏠 <span>Beranda</span></button>
+    <button class="nav-btn" data-page="materials">📚 <span>Study Materials</span></button>
+    <button class="nav-btn" data-page="calculator">🧮 <span>Chem Calculator</span></button>
+    <button class="nav-btn" data-page="practicum">🔬 <span>Practicum Analysis</span></button>
+    <button class="nav-btn" data-page="uas">🎯 <span>UAS Preparation</span></button>
+  </nav>
+  <div class="sidebar-foot">Deep Sapphire • v1.0</div>
+</aside>
+
+<main class="main">
+
+  <!-- ================= BERANDA ================= -->
+  <section id="page-home" class="page active">
+    <div class="card shiny hero">
+      <h2>Selamat Datang di <span>Chemistry Study Hub</span></h2>
+      <p>Dashboard belajar Kimia Dasar untuk mahasiswa. Kuasai 5 topik utama secara terstruktur — dari larutan dan konsentrasi hingga pengantar kimia organik — lalu uji kesiapanmu menghadapi Ujian Akhir Semester.</p>
+      <div class="btn-row">
+        <button class="btn" onclick="goPage('materials')">Mulai Belajar →</button>
+        <button class="btn ghost" onclick="goPage('uas')">Latihan UAS</button>
+      </div>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card shiny feature" onclick="goPage('materials')">
+        <div class="ico">📚</div>
+        <h3>Study Materials</h3>
+        <p>Ringkasan 5 topik, rumus penting, contoh soal &amp; pembahasan, serta poin kunci untuk UAS.</p>
+      </div>
+      <div class="card shiny feature" onclick="goPage('calculator')">
+        <div class="ico">🧮</div>
+        <h3>Chem Calculator</h3>
+        <p>16 kalkulator interaktif dengan langkah perhitungan lengkap: diketahui → rumus → substitusi → hasil.</p>
+      </div>
+      <div class="card shiny feature" onclick="goPage('practicum')">
+        <div class="ico">🔬</div>
+        <h3>Practicum Analysis</h3>
+        <p>5 studi kasus data pengamatan praktikum beserta analisis fenomena dan kesimpulannya.</p>
+      </div>
+      <div class="card shiny feature" onclick="goPage('uas')">
+        <div class="ico">🎯</div>
+        <h3>UAS Preparation</h3>
+        <p>25 soal pilihan ganda per topik, pembahasan lengkap, skor otomatis, dan evaluasi pemahaman.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1.02rem;color:#7DD3FC;margin-bottom:12px">📌 5 Topik Utama</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span class="tab" style="cursor:default">1. Larutan &amp; Konsentrasi</span>
+        <span class="tab" style="cursor:default">2. Kesetimbangan Kimia</span>
+        <span class="tab" style="cursor:default">3. Asam Basa</span>
+        <span class="tab" style="cursor:default">4. Buffer &amp; Titrasi</span>
+        <span class="tab" style="cursor:default">5. Pengantar Kimia Organik</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MATERIALS ================= -->
+  <section id="page-materials" class="page">
+    <div class="page-head">
+      <h2>Study Materials</h2>
+      <p>Pilih topik di bawah untuk membaca ringkasan materi, rumus, contoh soal, dan poin penting UAS.</p>
+    </div>
+    <div class="tabs" id="matTabs"></div>
+    <div id="matPanels"></div>
+  </section>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="page-calculator" class="page">
+    <div class="page-head">
+      <h2>Chem Calculator</h2>
+      <p>Pilih jenis perhitungan, masukkan angka, lalu tekan Hitung. Setiap hasil disertai langkah pengerjaan bertahap.</p>
+    </div>
+    <div class="card">
+      <div class="field" style="max-width:520px">
+        <label for="calcSelect">Mode Kalkulator</label>
+        <select id="calcSelect"></select>
+      </div>
+      <div class="calc-desc" id="calcDesc"></div>
+      <div class="calc-grid" id="calcFields"></div>
+      <div class="btn-row">
+        <button class="btn" id="calcRun">⚡ Hitung</button>
+        <button class="btn ghost" id="calcReset">↺ Reset</button>
+      </div>
+      <div id="calcResult"></div>
+    </div>
+  </section>
+
+  <!-- ================= PRACTICUM ================= -->
+  <section id="page-practicum" class="page">
+    <div class="page-head">
+      <h2>Practicum Analysis</h2>
+      <p>Studi kasus data pengamatan praktikum dari kelima topik. Data bersifat ilustratif untuk analisis konsep.</p>
+    </div>
+    <div id="practicumList"></div>
+  </section>
+
+  <!-- ================= UAS ================= -->
+  <section id="page-uas" class="page">
+    <div class="page-head">
+      <h2>UAS Preparation</h2>
+      <p>Latihan soal pilihan ganda per topik. Setiap jawaban langsung diberi pembahasan, dan skor akhir menampilkan evaluasi pemahamanmu.</p>
+    </div>
+    <div class="card">
+      <div class="grid-cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end">
+        <div class="field">
+          <label for="quizTopic">Pilih Topik Latihan</label>
+          <select id="quizTopic">
+            <option value="all">Semua Topik (25 soal)</option>
+            <option value="Larutan &amp; Konsentrasi">1. Larutan &amp; Konsentrasi</option>
+            <option value="Kesetimbangan Kimia">2. Kesetimbangan Kimia</option>
+            <option value="Asam Basa">3. Asam Basa</option>
+            <option value="Buffer dan Titrasi">4. Buffer dan Titrasi</option>
+            <option value="Kimia Organik">5. Kimia Organik</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button class="btn" id="quizStart" style="width:100%">🚀 Mulai Latihan</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="quizCard">
+      <div id="quizBox">
+        <div style="text-align:center;padding:34px 10px;color:#93C5FD">
+          <div style="font-size:2.4rem;margin-bottom:12px">🎯</div>
+          <p style="font-size:.95rem">Pilih topik lalu tekan <b style="color:#7DD3FC">Mulai Latihan</b> untuk memulai sesi soal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ==========================================================
+   HELPER
+   ========================================================== */
+function nf(x, d){
+  if(d === undefined) d = 4;
+  if(!isFinite(x)) return String(x);
+  var r = Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
+  return String(r);
+}
+function goPage(p){
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  var t = document.getElementById('page-' + p);
+  if(t) t.classList.add('active');
+  var btns = document.querySelectorAll('.nav-btn');
+  for(var j=0;j<btns.length;j++){
+    btns[j].classList.toggle('active', btns[j].getAttribute('data-page') === p);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+  closeMenu();
+}
+function openMenu(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeMenu(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+/* ==========================================================
+   NAVIGASI
+   ========================================================== */
+document.getElementById('menuToggle').addEventListener('click', openMenu);
+document.getElementById('overlay').addEventListener('click', closeMenu);
+var navBtns = document.querySelectorAll('.nav-btn');
+for(var i=0;i<navBtns.length;i++){
+  navBtns[i].addEventListener('click', function(){
+    goPage(this.getAttribute('data-page'));
+  });
+}
+
+/* ==========================================================
+   DATA MATERI
+   ========================================================== */
+var MATERIALS = [
+
+/* ---------- TOPIK 1 ---------- */
+{
+id:'m1', title:'Larutan & Konsentrasi', icon:'💧',
+html:
+'<div class="mat-block">'+
+'<h3>💧 A. Pengertian Larutan</h3>'+
+'<p><b>Larutan</b> adalah campuran homogen dari dua komponen atau lebih dengan komposisi merata di seluruh bagian. Karena homogen, larutan tidak dapat dipisahkan dengan penyaringan biasa.</p>'+
+'<ul>'+
+'<li><b>Zat terlarut (solute)</b> — jumlahnya lebih sedikit, terdispersi menjadi molekul atau ion.</li>'+
+'<li><b>Pelarut (solvent)</b> — jumlahnya lebih banyak, menjadi medium pendispersi. Pada larutan berair, pelarutnya air.</li>'+
+'</ul>'+
+'<p><b>Kelarutan</b> adalah jumlah maksimum zat terlarut yang dapat larut dalam sejumlah pelarut pada suhu tertentu.</p>'+
+'<p><b>Prinsip "like dissolves like"</b>: zat polar larut dalam pelarut polar (garam dalam air), zat nonpolar larut dalam pelarut nonpolar (iodin dalam CCl₄). Zat polar umumnya tidak larut dalam pelarut nonpolar.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>⚡ B. Larutan Elektrolit dan Nonelektrolit</h3>'+
+'<table class="tbl"><thead><tr><th>Jenis</th><th>Ciri</th><th>Ionisasi</th><th>Contoh</th></tr></thead><tbody>'+
+'<tr><td>Elektrolit kuat</td><td>Lampu terang, gelembung banyak</td><td>Sempurna (α ≈ 1)</td><td>NaCl, HCl, H₂SO₄, NaOH</td></tr>'+
+'<tr><td>Elektrolit lemah</td><td>Lampu redup/mati, gelembung sedikit</td><td>Sebagian (0 &lt; α &lt; 1)</td><td>CH₃COOH, NH₃, H₂CO₃</td></tr>'+
+'<tr><td>Nonelektrolit</td><td>Lampu mati, tanpa gelembung</td><td>Tidak terionisasi (α = 0)</td><td>Glukosa, urea, etanol</td></tr>'+
+'</tbody></table>'+
+'<p>Semakin besar derajat ionisasi (α), semakin banyak ion bebas, semakin kuat daya hantar listriknya.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>📐 C. Satuan Konsentrasi</h3>'+
+'<table class="tbl"><thead><tr><th>Satuan</th><th>Rumus</th><th>Keterangan Simbol</th></tr></thead><tbody>'+
+'<tr><td>Molaritas (M)</td><td>M = n / V</td><td>n = mol zat terlarut; V = volume larutan (L)</td></tr>'+
+'<tr><td>Molalitas (m)</td><td>m = n / p</td><td>p = massa pelarut (kg)</td></tr>'+
+'<tr><td>Normalitas (N)</td><td>N = M × n<sub>ek</sub></td><td>n<sub>ek</sub> = jumlah ekuivalen H⁺/OH⁻/elektron</td></tr>'+
+'<tr><td>Persen massa (% b/b)</td><td>% = (massa zat / massa larutan) × 100</td><td>massa larutan = zat + pelarut</td></tr>'+
+'<tr><td>Persen volume (% v/v)</td><td>% = (V zat / V larutan) × 100</td><td>untuk campuran cair–cair</td></tr>'+
+'<tr><td>Persen massa–volume (% b/v)</td><td>% = (massa zat (g) / V (mL)) × 100</td><td>umum di bidang farmasi</td></tr>'+
+'<tr><td>Fraksi mol (X)</td><td>X<sub>A</sub> = n<sub>A</sub> / (n<sub>A</sub> + n<sub>B</sub>)</td><td>X<sub>A</sub> + X<sub>B</sub> = 1</td></tr>'+
+'<tr><td>ppm</td><td>ppm = mg zat / kg larutan</td><td>1 ppm = 1 mg per 1 kg larutan</td></tr>'+
+'</tbody></table>'+
+'<div class="formula">n = massa / Mr &nbsp;&nbsp; M = n / V(L) &nbsp;&nbsp; m = n / kg pelarut<br>X<sub>A</sub> = n<sub>A</sub> / (n<sub>A</sub> + n<sub>B</sub>) &nbsp;&nbsp; ppm = mg zat / kg larutan</div>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>💧 D. Pengenceran Larutan</h3>'+
+'<p>Saat larutan diencerkan, jumlah mol zat terlarut <b>tetap</b>, tetapi volume bertambah sehingga konsentrasi menurun.</p>'+
+'<div class="formula">M₁ × V₁ = M₂ × V₂</div>'+
+'<ul><li>M₁, V₁ = molaritas dan volume awal</li><li>M₂, V₂ = molaritas dan volume akhir</li><li>Volume pelarut yang ditambahkan = V₂ − V₁</li></ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🌡️ E. Pengaruh Suhu dan Tekanan</h3>'+
+'<ul>'+
+'<li>Kelarutan zat padat dalam air umumnya <b>naik</b> saat suhu naik.</li>'+
+'<li>Kelarutan gas dalam air <b>turun</b> saat suhu naik.</li>'+
+'<li><b>Hukum Henry</b>: kelarutan gas berbanding lurus dengan tekanan parsialnya.</li>'+
+'</ul>'+
+'<div class="formula">C = k × P</div>'+
+'<p>C = konsentrasi gas terlarut, k = tetapan Henry, P = tekanan parsial gas. Semakin besar tekanan, semakin banyak gas yang larut.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🧊 F. Gambaran Sifat Koligatif</h3>'+
+'<p>Sifat koligatif hanya bergantung pada <b>jumlah partikel</b> zat terlarut, bukan jenisnya:</p>'+
+'<ul>'+
+'<li>Penurunan tekanan uap (ΔP)</li>'+
+'<li>Kenaikan titik didih: ΔTb = Kb × m × i</li>'+
+'<li>Penurunan titik beku: ΔTf = Kf × m × i</li>'+
+'<li>Tekanan osmotik: π = M × R × T × i</li>'+
+'</ul>'+
+'<p><b>Faktor van\'t Hoff (i)</b> = jumlah partikel hasil ionisasi. Glukosa i = 1, NaCl i = 2, CaCl₂ i = 3. Untuk elektrolit lemah: i = 1 + (n − 1)α.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>✏️ G. Contoh Soal dan Pembahasan</h3>'+
+'<div class="example"><div class="ex-title">Contoh 1 — Molaritas</div>'+
+'<p>Sebanyak 4 g NaOH (Mr = 40) dilarutkan dalam air hingga volume 250 mL. Hitung molaritasnya.</p>'+
+'<p><b>Pembahasan:</b> n = 4 / 40 = 0,1 mol. V = 250 mL = 0,25 L. M = 0,1 / 0,25 = <b>0,4 M</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 2 — Pengenceran</div>'+
+'<p>50 mL H₂SO₄ 0,2 M diencerkan hingga 200 mL. Hitung konsentrasi akhir.</p>'+
+'<p><b>Pembahasan:</b> M₁V₁ = M₂V₂ → 0,2 × 50 = M₂ × 200 → M₂ = 10 / 200 = <b>0,05 M</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 3 — Fraksi Mol</div>'+
+'<p>Campuran berisi 2 mol metanol dan 3 mol air. Hitung fraksi mol metanol.</p>'+
+'<p><b>Pembahasan:</b> X = 2 / (2 + 3) = <b>0,4</b>. Fraksi mol air = 0,6. Total = 1.</p></div>'+
+'</div>'+
+
+'<div class="mat-block"><div class="remember"><h4>⭐ Poin Penting untuk UAS</h4><ul>'+
+'<li>Volume pada molaritas adalah volume <b>larutan</b>, bukan volume pelarut.</li>'+
+'<li>Molalitas memakai <b>massa pelarut</b> (kg), bukan massa larutan.</li>'+
+'<li>Elektrolit kuat α = 1; lemah 0 &lt; α &lt; 1; nonelektrolit α = 0.</li>'+
+'<li>Pengenceran: mol tetap → M₁V₁ = M₂V₂.</li>'+
+'<li>Kelarutan gas turun bila suhu naik, naik bila tekanan naik (Hukum Henry).</li>'+
+'<li>Sifat koligatif bergantung jumlah partikel → perhatikan faktor i.</li>'+
+'</ul></div></div>'
+},
+
+/* ---------- TOPIK 2 ---------- */
+{
+id:'m2', title:'Kesetimbangan Kimia', icon:'⚖️',
+html:
+'<div class="mat-block">'+
+'<h3>⚖️ A. Kesetimbangan Dinamis</h3>'+
+'<p>Reaksi <b>reversibel</b> berlangsung dua arah. Ketika laju reaksi maju sama dengan laju reaksi balik, sistem mencapai <b>kesetimbangan dinamis</b>.</p>'+
+'<ul>'+
+'<li>Konsentrasi tiap zat <b>tetap</b> terhadap waktu, tetapi reaksi tetap berlangsung.</li>'+
+'<li>Hanya tercapai dalam sistem <b>tertutup</b>.</li>'+
+'<li>Kesetimbangan bersifat dinamis, bukan statis.</li>'+
+'</ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>📐 B. Tetapan Kesetimbangan Kc dan Kp</h3>'+
+'<p>Untuk reaksi umum <code>aA + bB ⇌ cC + dD</code>:</p>'+
+'<div class="formula">Kc = ([C]<sup>c</sup> × [D]<sup>d</sup>) / ([A]<sup>a</sup> × [B]<sup>b</sup>)<br><br>Kp = (P<sub>C</sub><sup>c</sup> × P<sub>D</sub><sup>d</sup>) / (P<sub>A</sub><sup>a</sup> × P<sub>B</sub><sup>b</sup>)</div>'+
+'<p>Hubungan Kp dan Kc:</p>'+
+'<div class="formula">Kp = Kc × (R × T)<sup>Δn</sup> &nbsp;&nbsp;&nbsp; Δn = (c + d) − (a + b)</div>'+
+'<ul>'+
+'<li>R = 0,08206 L·atm/(mol·K)</li>'+
+'<li>T = suhu dalam Kelvin (K = °C + 273,15)</li>'+
+'<li>Δn = jumlah mol gas produk − jumlah mol gas reaktan</li>'+
+'</ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🔀 C. Kesetimbangan Homogen vs Heterogen</h3>'+
+'<ul>'+
+'<li><b>Homogen</b>: semua zat satu fase. Contoh: N₂(g) + 3H₂(g) ⇌ 2NH₃(g).</li>'+
+'<li><b>Heterogen</b>: zat berada pada fase berbeda. Contoh: CaCO₃(s) ⇌ CaO(s) + CO₂(g).</li>'+
+'</ul>'+
+'<p><b>Aturan penting</b>: zat <b>padat murni (s)</b> dan <b>cairan murni (l)</b> <u>tidak dimasukkan</u> ke rumusan Kc/Kp karena aktivitasnya dianggap 1.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🔄 D. Manipulasi Tetapan Kesetimbangan</h3>'+
+'<table class="tbl"><thead><tr><th>Operasi pada Reaksi</th><th>Perubahan K</th></tr></thead><tbody>'+
+'<tr><td>Reaksi dibalik</td><td>K\' = 1 / K</td></tr>'+
+'<tr><td>Reaksi dikali faktor n</td><td>K\' = K<sup>n</sup></td></tr>'+
+'<tr><td>Dua reaksi dijumlahkan</td><td>K<sub>total</sub> = K₁ × K₂</td></tr>'+
+'</tbody></table>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🎯 E. Kuosien Reaksi (Q) dan Arah Pergeseran</h3>'+
+'<p><b>Q</b> dihitung dengan rumus sama seperti Kc, tetapi memakai konsentrasi <b>saat itu</b> (belum tentu setimbang).</p>'+
+'<table class="tbl"><thead><tr><th>Kondisi</th><th>Arti</th><th>Arah Reaksi</th></tr></thead><tbody>'+
+'<tr><td>Q &lt; K</td><td>Produk masih sedikit</td><td>Bergeser ke <b>kanan</b> (maju)</td></tr>'+
+'<tr><td>Q = K</td><td>Sistem setimbang</td><td>Tidak bergeser</td></tr>'+
+'<tr><td>Q &gt; K</td><td>Produk berlebih</td><td>Bergeser ke <b>kiri</b> (balik)</td></tr>'+
+'</tbody></table>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🧭 F. Asas Le Châtelier</h3>'+
+'<p>Jika sistem setimbang diberi gangguan, sistem akan menggeser kesetimbangan untuk <b>mengurangi</b> gangguan tersebut.</p>'+
+'<table class="tbl"><thead><tr><th>Gangguan</th><th>Pergeseran</th><th>Penjelasan</th></tr></thead><tbody>'+
+'<tr><td>Konsentrasi reaktan ditambah</td><td>Ke kanan</td><td>Reaktan diubah menjadi produk</td></tr>'+
+'<tr><td>Konsentrasi produk ditambah</td><td>Ke kiri</td><td>Produk diubah menjadi reaktan</td></tr>'+
+'<tr><td>Tekanan naik / volume diperkecil</td><td>Ke sisi mol gas <b>lebih sedikit</b></td><td>Mengurangi tekanan</td></tr>'+
+'<tr><td>Tekanan turun / volume diperbesar</td><td>Ke sisi mol gas <b>lebih banyak</b></td><td>Menambah tekanan</td></tr>'+
+'<tr><td>Suhu dinaikkan</td><td>Ke arah <b>endoterm</b> (ΔH &gt; 0)</td><td>Menyerap kalor berlebih</td></tr>'+
+'<tr><td>Suhu diturunkan</td><td>Ke arah <b>eksoterm</b> (ΔH &lt; 0)</td><td>Melepas kalor</td></tr>'+
+'<tr><td>Katalis ditambahkan</td><td><b>Tidak bergeser</b></td><td>Hanya mempercepat tercapainya kesetimbangan</td></tr>'+
+'</tbody></table>'+
+'<p><b>Catatan</b>: perubahan suhu adalah satu-satunya gangguan yang <b>mengubah nilai K</b>.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>✏️ G. Contoh Soal dan Pembahasan</h3>'+
+'<div class="example"><div class="ex-title">Contoh 1 — Hubungan Kp dan Kc</div>'+
+'<p>N₂(g) + 3H₂(g) ⇌ 2NH₃(g) memiliki Kc = 0,5 pada 500 K. Hitung Kp.</p>'+
+'<p><b>Pembahasan:</b> Δn = 2 − (1 + 3) = −2. Kp = 0,5 × (0,08206 × 500)<sup>−2</sup> = 0,5 × (41,03)<sup>−2</sup> ≈ <b>2,97 × 10⁻⁴</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 2 — Arah Pergeseran</div>'+
+'<p>Reaksi A(g) ⇌ B(g) dengan K = 4. Saat ini [A] = 2 M, [B] = 2 M. Ke arah mana reaksi bergeser?</p>'+
+'<p><b>Pembahasan:</b> Q = [B]/[A] = 1. Karena Q &lt; K, reaksi bergeser <b>ke kanan</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 3 — Manipulasi K</div>'+
+'<p>A ⇌ B memiliki K = 9. Tentukan K untuk 2A ⇌ 2B dan untuk B ⇌ A.</p>'+
+'<p><b>Pembahasan:</b> 2A ⇌ 2B → K = 9² = 81. Untuk B ⇌ A → K = 1/9 ≈ 0,111.</p></div>'+
+'</div>'+
+
+'<div class="mat-block"><div class="remember"><h4>⭐ Poin Penting untuk UAS</h4><ul>'+
+'<li>Kc dan Kp hanya bergantung pada <b>suhu</b>.</li>'+
+'<li>Zat padat dan cairan murni tidak masuk rumusan K.</li>'+
+'<li>Δn hanya menghitung zat berwujud <b>gas</b>.</li>'+
+'<li>Reaksi dibalik → K jadi 1/K; dikali n → K jadi K<sup>n</sup>.</li>'+
+'<li>Katalis tidak menggeser kesetimbangan dan tidak mengubah K.</li>'+
+'<li>Q &lt; K → kanan; Q &gt; K → kiri; Q = K → setimbang.</li>'+
+'</ul></div></div>'
+},
+
+/* ---------- TOPIK 3 ---------- */
+{
+id:'m3', title:'Asam Basa', icon:'🧪',
+html:
+'<div class="mat-block">'+
+'<h3>🧪 A. Tiga Teori Asam–Basa</h3>'+
+'<h4>1. Teori Arrhenius</h4>'+
+'<ul>'+
+'<li><b>Asam</b>: menghasilkan ion H⁺ dalam air. Contoh: HCl → H⁺ + Cl⁻</li>'+
+'<li><b>Basa</b>: menghasilkan ion OH⁻ dalam air. Contoh: NaOH → Na⁺ + OH⁻</li>'+
+'</ul>'+
+'<p>Keterbatasan: hanya berlaku untuk larutan berair.</p>'+
+'<h4>2. Teori Brønsted–Lowry</h4>'+
+'<ul>'+
+'<li><b>Asam</b>: <b>donor</b> proton (H⁺)</li>'+
+'<li><b>Basa</b>: <b>akseptor</b> proton (H⁺)</li>'+
+'</ul>'+
+'<div class="formula">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺<br>(asam) &nbsp;&nbsp; (basa) &nbsp;&nbsp; (basa konj.) &nbsp;(asam konj.)</div>'+
+'<h4>3. Teori Lewis</h4>'+
+'<ul>'+
+'<li><b>Asam Lewis</b>: <b>akseptor</b> pasangan elektron bebas</li>'+
+'<li><b>Basa Lewis</b>: <b>donor</b> pasangan elektron bebas</li>'+
+'</ul>'+
+'<p>Contoh: BF₃ (asam Lewis) + NH₃ (basa Lewis) → H₃N–BF₃. Teori ini tidak terbatas pada pelarut air.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🔗 B. Pasangan Asam–Basa Konjugasi</h3>'+
+'<p>Pasangan konjugasi adalah dua spesi yang berbeda <b>satu proton</b> (H⁺).</p>'+
+'<table class="tbl"><thead><tr><th>Asam</th><th>Basa Konjugasi</th><th>Basa</th><th>Asam Konjugasi</th></tr></thead><tbody>'+
+'<tr><td>HCl</td><td>Cl⁻</td><td>NH₃</td><td>NH₄⁺</td></tr>'+
+'<tr><td>CH₃COOH</td><td>CH₃COO⁻</td><td>HCO₃⁻</td><td>H₂CO₃</td></tr>'+
+'<tr><td>H₂O</td><td>OH⁻</td><td>CO₃²⁻</td><td>HCO₃⁻</td></tr>'+
+'<tr><td>HCO₃⁻</td><td>CO₃²⁻</td><td>H₂O</td><td>H₃O⁺</td></tr>'+
+'</tbody></table>'+
+'<p><b>Tips</b>: asam konjugasi memiliki <b>satu H lebih banyak</b> dan muatan <b>lebih positif 1</b> dibanding basanya.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>💪 C. Asam dan Basa Kuat vs Lemah</h3>'+
+'<table class="tbl"><thead><tr><th>Jenis</th><th>Derajat Ionisasi (α)</th><th>Contoh</th></tr></thead><tbody>'+
+'<tr><td>Asam kuat</td><td>α ≈ 1</td><td>HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄</td></tr>'+
+'<tr><td>Asam lemah</td><td>0 &lt; α &lt; 1</td><td>CH₃COOH, H₂CO₃, H₃PO₄, HF, HCN</td></tr>'+
+'<tr><td>Basa kuat</td><td>α ≈ 1</td><td>NaOH, KOH, Ca(OH)₂, Ba(OH)₂</td></tr>'+
+'<tr><td>Basa lemah</td><td>0 &lt; α &lt; 1</td><td>NH₃, CH₃NH₂, anilina</td></tr>'+
+'</tbody></table>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>📐 D. Kw, pH, pOH, dan Tetapan Ionisasi</h3>'+
+'<div class="formula">Kw = [H⁺] × [OH⁻] = 1 × 10⁻¹⁴ (25 °C)<br><br>pH = −log [H⁺] &nbsp;&nbsp;&nbsp; pOH = −log [OH⁻]<br><br>pH + pOH = 14</div>'+
+'<h4>Asam kuat</h4>'+
+'<div class="formula">[H⁺] = a × M &nbsp;&nbsp;&nbsp; pH = −log(a × M)</div>'+
+'<p>a = jumlah ion H⁺ per molekul asam (HCl: a = 1; H₂SO₄: a = 2).</p>'+
+'<h4>Basa kuat</h4>'+
+'<div class="formula">[OH⁻] = b × M &nbsp;&nbsp;&nbsp; pOH = −log(b × M)</div>'+
+'<p>b = jumlah ion OH⁻ per molekul basa (NaOH: b = 1; Ca(OH)₂: b = 2).</p>'+
+'<h4>Asam lemah</h4>'+
+'<div class="formula">[H⁺] = √(Ka × M) &nbsp;&nbsp;&nbsp; pH = −log √(Ka × M)</div>'+
+'<h4>Basa lemah</h4>'+
+'<div class="formula">[OH⁻] = √(Kb × M) &nbsp;&nbsp;&nbsp; pOH = −log √(Kb × M)</div>'+
+'<h4>Derajat ionisasi</h4>'+
+'<div class="formula">α = √(Ka / M) (asam lemah) &nbsp;&nbsp;&nbsp; α = √(Kb / M) (basa lemah)</div>'+
+'<p>Semakin besar Ka/Kb, semakin kuat asam/basa dan semakin besar α.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>✏️ E. Contoh Soal dan Pembahasan</h3>'+
+'<div class="example"><div class="ex-title">Contoh 1 — Asam Kuat</div>'+
+'<p>Hitung pH larutan HCl 0,01 M.</p>'+
+'<p><b>Pembahasan:</b> a = 1. [H⁺] = 0,01 = 10⁻². pH = −log(10⁻²) = <b>2</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 2 — Asam Lemah</div>'+
+'<p>Hitung pH CH₃COOH 0,1 M dengan Ka = 1 × 10⁻⁵.</p>'+
+'<p><b>Pembahasan:</b> [H⁺] = √(10⁻⁵ × 0,1) = √(10⁻⁶) = 10⁻³. pH = <b>3</b>. α = √(10⁻⁵/0,1) = 10⁻² = 1%.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 3 — Basa Lemah</div>'+
+'<p>Hitung pH NH₃ 0,1 M dengan Kb = 1,8 × 10⁻⁵.</p>'+
+'<p><b>Pembahasan:</b> [OH⁻] = √(1,8 × 10⁻⁵ × 0,1) = 1,34 × 10⁻³. pOH = 2,87. pH = 14 − 2,87 = <b>11,13</b>.</p></div>'+
+'</div>'+
+
+'<div class="mat-block"><div class="remember"><h4>⭐ Poin Penting untuk UAS</h4><ul>'+
+'<li>pH + pOH = 14 hanya berlaku pada 25 °C.</li>'+
+'<li>Asam kuat → [H⁺] langsung dari konsentrasi × jumlah H⁺.</li>'+
+'<li>Asam lemah → [H⁺] = √(Ka × M), jangan lupa akar.</li>'+
+'<li>Pasangan konjugasi berbeda <b>satu proton</b> saja.</li>'+
+'<li>Semakin besar Ka, semakin kecil pH (semakin asam).</li>'+
+'<li>Teori Lewis: asam = akseptor pasangan elektron bebas.</li>'+
+'</ul></div></div>'
+},
+
+/* ---------- TOPIK 4 ---------- */
+{
+id:'m4', title:'Buffer & Titrasi', icon:'⚗️',
+html:
+'<div class="mat-block">'+
+'<h3>⚗️ A. Larutan Penyangga (Buffer)</h3>'+
+'<p><b>Larutan penyangga</b> mampu mempertahankan pH meskipun ditambahkan sedikit asam, sedikit basa, atau diencerkan.</p>'+
+'<h4>Komponen Buffer</h4>'+
+'<ul>'+
+'<li><b>Buffer asam</b>: asam lemah + basa konjugasinya (garamnya). Contoh: CH₃COOH + CH₃COONa.</li>'+
+'<li><b>Buffer basa</b>: basa lemah + asam konjugasinya (garamnya). Contoh: NH₃ + NH₄Cl.</li>'+
+'</ul>'+
+'<h4>Mekanisme Kerja Buffer Asam</h4>'+
+'<ul>'+
+'<li>Ditambah asam (H⁺) → dinetralkan basa konjugasi: <code>A⁻ + H⁺ → HA</code></li>'+
+'<li>Ditambah basa (OH⁻) → dinetralkan asam lemah: <code>HA + OH⁻ → A⁻ + H₂O</code></li>'+
+'</ul>'+
+'<p>Karena komponen buffer menyerap gangguan tersebut, pH hanya berubah sangat kecil.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>📐 B. Persamaan Henderson–Hasselbalch</h3>'+
+'<div class="formula">Buffer Asam:<br>pH = pKa + log ([A⁻] / [HA])<br><br>Buffer Basa:<br>pOH = pKb + log ([BH⁺] / [B])<br>pH = 14 − pOH</div>'+
+'<ul>'+
+'<li>pKa = −log Ka, pKb = −log Kb</li>'+
+'<li>[A⁻] = konsentrasi basa konjugasi (dari garam)</li>'+
+'<li>[HA] = konsentrasi asam lemah</li>'+
+'<li>Bila [A⁻] = [HA], maka pH = pKa</li>'+
+'</ul>'+
+'<p>Perbandingan mol boleh dipakai langsung menggantikan perbandingan konsentrasi karena volumenya sama.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🛡️ C. Ketahanan pH Buffer</h3>'+
+'<ul>'+
+'<li>Buffer paling efektif saat <b>pH ≈ pKa</b>, yaitu perbandingan [A⁻]/[HA] mendekati 1.</li>'+
+'<li><b>Kapasitas buffer</b> meningkat bila konsentrasi komponen buffer tinggi.</li>'+
+'<li>Buffer bekerja optimal pada rentang pH = pKa ± 1.</li>'+
+'<li>Penambahan asam/basa kuat berlebihan dapat melampaui kapasitas buffer → pH berubah drastis.</li>'+
+'</ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🧫 D. Prinsip Titrasi Asam–Basa</h3>'+
+'<p><b>Titrasi</b> adalah metode menentukan konsentrasi larutan dengan mereaksikannya dengan larutan standar (titran) hingga mencapai titik ekuivalen.</p>'+
+'<ul>'+
+'<li><b>Titran</b>: larutan standar dari buret.</li>'+
+'<li><b>Titrat</b>: larutan yang dititrasi di Erlenmeyer.</li>'+
+'<li><b>Titik ekuivalen</b>: mol ekuivalen titran = mol ekuivalen titrat (stoikiometri).</li>'+
+'<li><b>Titik akhir</b>: saat indikator berubah warna (sedekat mungkin dengan titik ekuivalen).</li>'+
+'</ul>'+
+'<div class="formula">a × M<sub>asam</sub> × V<sub>asam</sub> = b × M<sub>basa</sub> × V<sub>basa</sub></div>'+
+'<p>a = jumlah H⁺ dari asam, b = jumlah OH⁻ dari basa. Untuk asam/basa bervalensi 1, rumus menyederhana menjadi M₁V₁ = M₂V₂.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🎨 E. Indikator Titrasi</h3>'+
+'<table class="tbl"><thead><tr><th>Indikator</th><th>Trayek pH</th><th>Perubahan Warna</th></tr></thead><tbody>'+
+'<tr><td>Metil jingga</td><td>3,1 – 4,4</td><td>Merah → kuning</td></tr>'+
+'<tr><td>Metil merah</td><td>4,4 – 6,2</td><td>Merah → kuning</td></tr>'+
+'<tr><td>Bromtimol biru</td><td>6,0 – 7,6</td><td>Kuning → biru</td></tr>'+
+'<tr><td>Fenolftalein (PP)</td><td>8,2 – 10,0</td><td>Tidak berwarna → merah muda</td></tr>'+
+'</tbody></table>'+
+'<ul>'+
+'<li>Asam kuat + basa kuat → pH ekuivalen 7 → bromtimol biru.</li>'+
+'<li>Asam lemah + basa kuat → pH ekuivalen &gt; 7 → fenolftalein.</li>'+
+'<li>Asam kuat + basa lemah → pH ekuivalen &lt; 7 → metil jingga.</li>'+
+'</ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>✏️ F. Contoh Soal dan Pembahasan</h3>'+
+'<div class="example"><div class="ex-title">Contoh 1 — pH Buffer</div>'+
+'<p>Larutan berisi CH₃COOH 0,1 M dan CH₃COONa 0,1 M, Ka = 1,8 × 10⁻⁵. Hitung pH.</p>'+
+'<p><b>Pembahasan:</b> pKa = 4,74. pH = 4,74 + log(0,1/0,1) = 4,74 + 0 = <b>4,74</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 2 — Titrasi</div>'+
+'<p>20 mL NaOH 0,1 M dititrasi dengan HCl 0,05 M. Berapa volume HCl sampai titik ekuivalen?</p>'+
+'<p><b>Pembahasan:</b> a = 1, b = 1. 1 × 0,05 × V = 1 × 0,1 × 20 → V = 2 / 0,05 = <b>40 mL</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 3 — Asam Bervalensi 2</div>'+
+'<p>25 mL H₂SO₄ 0,1 M dititrasi dengan NaOH 0,2 M. Berapa volume NaOH pada titik ekuivalen?</p>'+
+'<p><b>Pembahasan:</b> a = 2, b = 1. 2 × 0,1 × 25 = 1 × 0,2 × V → 5 = 0,2V → V = <b>25 mL</b>.</p></div>'+
+'</div>'+
+
+'<div class="mat-block"><div class="remember"><h4>⭐ Poin Penting untuk UAS</h4><ul>'+
+'<li>Buffer asam = asam lemah + garamnya; buffer basa = basa lemah + garamnya.</li>'+
+'<li>Bila [asam] = [basa konjugasi], maka pH = pKa.</li>'+
+'<li>Perbandingan mol boleh langsung dipakai di Henderson–Hasselbalch.</li>'+
+'<li>Titik ekuivalen: mol ekuivalen H⁺ = mol ekuivalen OH⁻.</li>'+
+'<li>Perhatikan valensi: H₂SO₄ → a = 2; Ca(OH)₂ → b = 2.</li>'+
+'<li>Pilih indikator yang trayek pH-nya mencakup pH titik ekuivalen.</li>'+
+'</ul></div></div>'
+},
+
+/* ---------- TOPIK 5 ---------- */
+{
+id:'m5', title:'Pengantar Kimia Organik', icon:'🧬',
+html:
+'<div class="mat-block">'+
+'<h3>🧬 A. Kekhasan Atom Karbon</h3>'+
+'<p>Karbon (nomor atom 6) memiliki konfigurasi 1s² 2s² 2p², sehingga memiliki <b>4 elektron valensi</b>. Keistimewaannya:</p>'+
+'<ul>'+
+'<li>Dapat membentuk <b>4 ikatan kovalen</b>.</li>'+
+'<li>Dapat membentuk <b>rantai panjang</b> (katenasi) — lurus, bercabang, atau melingkar.</li>'+
+'<li>Dapat membentuk ikatan <b>tunggal, rangkap dua, dan rangkap tiga</b>.</li>'+
+'<li>Ikatan C–C sangat kuat sehingga senyawa organik stabil.</li>'+
+'</ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🔷 B. Hibridisasi Atom Karbon</h3>'+
+'<table class="tbl"><thead><tr><th>Hibridisasi</th><th>Ikatan</th><th>Geometri</th><th>Sudut</th><th>Contoh</th></tr></thead><tbody>'+
+'<tr><td>sp³</td><td>Tunggal (σ)</td><td>Tetrahedral</td><td>109,5°</td><td>CH₄, etana</td></tr>'+
+'<tr><td>sp²</td><td>Rangkap dua (σ + π)</td><td>Trigonal planar</td><td>120°</td><td>C₂H₄, benzena</td></tr>'+
+'<tr><td>sp</td><td>Rangkap tiga (σ + 2π)</td><td>Linear</td><td>180°</td><td>C₂H₂</td></tr>'+
+'</tbody></table>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🛢️ C. Hidrokarbon</h3>'+
+'<h4>Alkana (jenuh, C<sub>n</sub>H<sub>2n+2</sub>)</h4>'+
+'<p>Hanya ikatan tunggal. Contoh: metana CH₄, etana C₂H₆, propana C₃H₈. Umumnya kurang reaktif, reaksi utama: pembakaran dan substitusi.</p>'+
+'<h4>Alkena (C<sub>n</sub>H<sub>2n</sub>)</h4>'+
+'<p>Memiliki satu ikatan rangkap dua. Contoh: etena C₂H₄. Reaksi khas: <b>adisi</b> (mis. adisi Br₂, menghilangkan warna air bromin).</p>'+
+'<h4>Alkuna (C<sub>n</sub>H<sub>2n−2</sub>)</h4>'+
+'<p>Memiliki satu ikatan rangkap tiga. Contoh: etuna C₂H₂. Reaksi khas: adisi.</p>'+
+'<h4>Aromatik</h4>'+
+'<p>Mengandung cincin benzena dengan ikatan rangkap terkonjugasi. Contoh: benzena C₆H₆, toluena.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>⚙️ D. Gugus Fungsi Utama</h3>'+
+'<table class="tbl"><thead><tr><th>Gugus Fungsi</th><th>Struktur</th><th>Nama Golongan</th><th>Contoh</th></tr></thead><tbody>'+
+'<tr><td>Hidroksil</td><td>–OH</td><td>Alkohol</td><td>Etanol</td></tr>'+
+'<tr><td>Karbonil (aldehida)</td><td>–CHO</td><td>Aldehida</td><td>Formaldehida</td></tr>'+
+'<tr><td>Karbonil (keton)</td><td>–CO–</td><td>Keton</td><td>Aseton</td></tr>'+
+'<tr><td>Karboksil</td><td>–COOH</td><td>Asam karboksilat</td><td>Asam asetat</td></tr>'+
+'<tr><td>Ester</td><td>–COO–</td><td>Ester</td><td>Etil asetat</td></tr>'+
+'<tr><td>Amino</td><td>–NH₂</td><td>Amina</td><td>Metilamina</td></tr>'+
+'<tr><td>Eter</td><td>–O–</td><td>Eter</td><td>Dietil eter</td></tr>'+
+'<tr><td>Halida</td><td>–X</td><td>Haloalkana</td><td>Kloroetana</td></tr>'+
+'</tbody></table>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>📝 E. Tata Nama IUPAC Dasar</h3>'+
+'<ol>'+
+'<li>Tentukan <b>rantai terpanjang</b> yang mengandung gugus fungsi utama → penentu nama induk.</li>'+
+'<li>Beri nomor dari ujung yang paling dekat dengan gugus fungsi utama / cabang.</li>'+
+'<li>Beri nama cabang dengan awalan posisi: <i>metil-, etil-, propil-</i>.</li>'+
+'<li>Akhiran sesuai golongan: <b>-ana</b> (alkana), <b>-ena</b> (alkena), <b>-una</b> (alkuna), <b>-ol</b> (alkohol), <b>-al</b> (aldehida), <b>-on</b> (keton), <b>-oat</b> (ester).</li>'+
+'</ol>'+
+'<p>Contoh: CH₃–CH₂–CH₂–OH → <b>1-propanol</b>. CH₃–CH(CH₃)–CH₃ → <b>2-metilpropana</b>.</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🔀 F. Isomerisme</h3>'+
+'<ul>'+
+'<li><b>Isomer struktur</b>: rumus molekul sama, susunan atom berbeda (rantai, posisi, gugus fungsi).</li>'+
+'<li><b>Isomer geometri (cis–trans)</b>: terjadi pada ikatan rangkap dua.</li>'+
+'<li><b>Isomer optik</b>: memiliki atom karbon kiral (4 gugus berbeda).</li>'+
+'</ul>'+
+'<p>Contoh: C₄H₁₀ memiliki 2 isomer struktur — n-butana (lurus) dan isobutana (bercabang).</p>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>🧯 G. Reaksi Dasar Organik</h3>'+
+'<ul>'+
+'<li><b>Substitusi</b>: atom/gugus digantikan atom lain. Contoh: CH₄ + Cl₂ → CH₃Cl + HCl (dengan cahaya/UV).</li>'+
+'<li><b>Adisi</b>: atom masuk ke ikatan rangkap sehingga menjadi tunggal. Contoh: C₂H₄ + Br₂ → C₂H₄Br₂ (air bromin memudar).</li>'+
+'<li><b>Eliminasi</b>: pelepasan atom membentuk ikatan rangkap.</li>'+
+'<li><b>Oksidasi</b>: alkohol primer → aldehida → asam karboksilat.</li>'+
+'<li><b>Esterifikasi</b>: asam karboksilat + alkohol → ester + air.</li>'+
+'</ul>'+
+'</div>'+
+
+'<div class="mat-block">'+
+'<h3>✏️ H. Contoh Soal dan Pembahasan</h3>'+
+'<div class="example"><div class="ex-title">Contoh 1 — Derajat Ketidakjenuhan (IHD)</div>'+
+'<p>Hitung IHD senyawa C₆H₆.</p>'+
+'<p><b>Pembahasan:</b> IHD = (2C + 2 − H) / 2 = (12 + 2 − 6) / 2 = <b>4</b> (satu cincin + tiga ikatan π).</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 2 — Tata Nama</div>'+
+'<p>Tentukan nama IUPAC CH₃–CH₂–CH₂–OH.</p>'+
+'<p><b>Pembahasan:</b> Rantai terpanjang 3 karbon (propana), gugus –OH di C-1 → <b>1-propanol</b>.</p></div>'+
+'<div class="example"><div class="ex-title">Contoh 3 — Uji Ikatan Rangkap</div>'+
+'<p>Mengapa air bromin memudar ketika diteteskan ke dalam sampel alkena?</p>'+
+'<p><b>Pembahasan:</b> Alkena mengalami reaksi <b>adisi</b> Br₂ pada ikatan rangkap dua. Br₂ yang berwarna merah-cokelat terpakai dalam reaksi, sehingga warna larutan memudar.</p></div>'+
+'</div>'+
+
+'<div class="mat-block"><div class="remember"><h4>⭐ Poin Penting untuk UAS</h4><ul>'+
+'<li>Karbon memiliki 4 elektron valensi dan dapat membentuk rantai.</li>'+
+'<li>sp³ tetrahedral 109,5°; sp² trigonal planar 120°; sp linear 180°.</li>'+
+'<li>Alkana jenuh, alkena rangkap dua, alkuna rangkap tiga.</li>'+
+'<li>IHD = (2C + 2 + N − H − X) / 2.</li>'+
+'<li>Air bromin memudar = indikasi ikatan rangkap (adisi).</li>'+
+'<li>Nomor rantai dimulai dari ujung terdekat dengan gugus fungsi utama.</li>'+
+'</ul></div></div>'
+}
+];
+
+/* ==========================================================
+   RENDER MATERI
+   ========================================================== */
+(function renderMaterials(){
+  var tabs = document.getElementById('matTabs');
+  var panels = document.getElementById('matPanels');
+  MATERIALS.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.className = 'tab' + (idx === 0 ? ' active' : '');
+    b.textContent = m.icon + ' ' + m.title;
+    b.addEventListener('click', function(){ selectMat(idx); });
+    tabs.appendChild(b);
+
+    var p = document.createElement('div');
+    p.className = 'mat-panel' + (idx === 0 ? ' active' : '');
+    p.innerHTML = '<div class="card">' + m.html + '</div>';
+    panels.appendChild(p);
+  });
+})();
+
+function selectMat(idx){
+  var tabs = document.querySelectorAll('#matTabs .tab');
+  var panels = document.querySelectorAll('.mat-panel');
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('active', i === idx);
+  for(var j=0;j<panels.length;j++) panels[j].classList.toggle('active', j === idx);
+}
+
+/* ==========================================================
+   KALKULATOR
+   ========================================================== */
+var CALCS = [
+
+/* --- 1. Molaritas --- */
+{
+id:'molaritas', topic:'Konsentrasi & Pengenceran', name:'1. Molaritas (M)',
+desc:'M = n / V(L), dengan n = massa / Mr',
+fields:[
+  {id:'massa', label:'Massa zat terlarut', unit:'g', def:4},
+  {id:'mr', label:'Mr zat terlarut', unit:'g/mol', def:40},
+  {id:'v', label:'Volume larutan', unit:'mL', def:250}
+],
+calc:function(v){
+  if(v.mr <= 0) return {error:'Mr harus lebih besar dari 0.'};
+  if(v.v <= 0) return {error:'Volume harus lebih besar dari 0.'};
+  var n = v.massa / v.mr;
+  var V = v.v / 1000;
+  var M = n / V;
+  return {
+    steps:[
+      {t:'Diketahui', b:'massa = ' + nf(v.massa) + ' g, Mr = ' + nf(v.mr) + ' g/mol, V = ' + nf(v.v) + ' mL'},
+      {t:'Rumus', b:'n = massa / Mr<br>V(L) = V(mL) / 1000<br>M = n / V(L)'},
+      {t:'Proses Substitusi', b:'n = ' + nf(v.massa) + ' / ' + nf(v.mr) + ' = ' + nf(n) + ' mol<br>V = ' + nf(v.v) + ' / 1000 = ' + nf(V) + ' L<br>M = ' + nf(n) + ' / ' + nf(V) + ' = ' + nf(M)}
+    ],
+    label:'Hasil Akhir — Molaritas', result: nf(M) + ' M'
+  };
+}
+},
+
+/* --- 2. Molalitas --- */
+{
+id:'molalitas', topic:'Konsentrasi & Pengenceran', name:'2. Molalitas (m)',
+desc:'m = n / massa pelarut (kg)',
+fields:[
+  {id:'massa', label:'Massa zat terlarut', unit:'g', def:18},
+  {id:'mr', label:'Mr zat terlarut', unit:'g/mol', def:180},
+  {id:'p', label:'Massa pelarut', unit:'g', def:500}
+],
+calc:function(v){
+  if(v.mr <= 0 || v.p <= 0) return {error:'Mr dan massa pelarut harus lebih besar dari 0.'};
+  var n = v.massa / v.mr;
+  var kg = v.p / 1000;
+  var m = n / kg;
+  return {
+    steps:[
+      {t:'Diketahui', b:'massa zat = ' + nf(v.massa) + ' g, Mr = ' + nf(v.mr) + ' g/mol, massa pelarut = ' + nf(v.p) + ' g'},
+      {t:'Rumus', b:'n = massa / Mr<br>p(kg) = massa pelarut (g) / 1000<br>m = n / p(kg)'},
+      {t:'Proses Substitusi', b:'n = ' + nf(v.massa) + ' / ' + nf(v.mr) + ' = ' + nf(n) + ' mol<br>p = ' + nf(v.p) + ' / 1000 = ' + nf(kg) + ' kg<br>m = ' + nf(n) + ' / ' + nf(kg) + ' = ' + nf(m)}
+    ],
+    label:'Hasil Akhir — Molalitas', result: nf(m) + ' molal'
+  };
+}
+},
+
+/* --- 3. Fraksi Mol --- */
+{
+id:'fraksimol', topic:'Konsentrasi & Pengenceran', name:'3. Fraksi Mol (X)',
+desc:'X_A = n_A / (n_A + n_B)',
+fields:[
+  {id:'na', label:'Mol zat A', unit:'mol', def:2},
+  {id:'nb', label:'Mol zat B', unit:'mol', def:3}
+],
+calc:function(v){
+  var tot = v.na + v.nb;
+  if(tot <= 0) return {error:'Jumlah mol total harus lebih besar dari 0.'};
+  var xa = v.na / tot;
+  var xb = v.nb / tot;
+  return {
+    steps:[
+      {t:'Diketahui', b:'n_A = ' + nf(v.na) + ' mol, n_B = ' + nf(v.nb) + ' mol'},
+      {t:'Rumus', b:'X_A = n_A / (n_A + n_B)<br>X_B = n_B / (n_A + n_B)<br>X_A + X_B = 1'},
+      {t:'Proses Substitusi', b:'n total = ' + nf(v.na) + ' + ' + nf(v.nb) + ' = ' + nf(tot) + ' mol<br>X_A = ' + nf(v.na) + ' / ' + nf(tot) + ' = ' + nf(xa) + '<br>X_B = ' + nf(v.nb) + ' / ' + nf(tot) + ' = ' + nf(xb)}
+    ],
+    label:'Hasil Akhir — Fraksi Mol', result:'X_A = ' + nf(xa) + ' ; X_B = ' + nf(xb)
+  };
+}
+},
+
+/* --- 4. ppm --- */
+{
+id:'ppm', topic:'Konsentrasi & Pengenceran', name:'4. Konsentrasi ppm',
+desc:'ppm = massa zat (mg) / massa larutan (kg)',
+fields:[
+  {id:'mg', label:'Massa zat terlarut', unit:'mg', def:5},
+  {id:'kg', label:'Massa larutan', unit:'kg', def:2}
+],
+calc:function(v){
+  if(v.kg <= 0) return {error:'Massa larutan harus lebih besar dari 0.'};
+  var ppm = v.mg / v.kg;
+  return {
+    steps:[
+      {t:'Diketahui', b:'massa zat = ' + nf(v.mg) + ' mg, massa larutan = ' + nf(v.kg) + ' kg'},
+      {t:'Rumus', b:'ppm = massa zat (mg) / massa larutan (kg)'},
+      {t:'Proses Substitusi', b:'ppm = ' + nf(v.mg) + ' mg / ' + nf(v.kg) + ' kg = ' + nf(ppm)}
+    ],
+    label:'Hasil Akhir — Konsentrasi ppm', result: nf(ppm) + ' ppm'
+  };
+}
+},
+
+/* --- 5. Pengenceran --- */
+{
+id:'pengenceran', topic:'Konsentrasi & Pengenceran', name:'5. Pengenceran (M₁V₁ = M₂V₂)',
+desc:'Cari molaritas akhir setelah pengenceran',
+fields:[
+  {id:'m1', label:'Molaritas awal (M₁)', unit:'M', def:0.2},
+  {id:'v1', label:'Volume awal (V₁)', unit:'mL', def:50},
+  {id:'v2', label:'Volume akhir (V₂)', unit:'mL', def:200}
+],
+calc:function(v){
+  if(v.v2 <= 0) return {error:'Volume akhir harus lebih besar dari 0.'};
+  var m2 = (v.m1 * v.v1) / v.v2;
+  var tambah = v.v2 - v.v1;
+  return {
+    steps:[
+      {t:'Diketahui', b:'M₁ = ' + nf(v.m1) + ' M, V₁ = ' + nf(v.v1) + ' mL, V₂ = ' + nf(v.v2) + ' mL'},
+      {t:'Rumus', b:'M₁ × V₁ = M₂ × V₂<br>M₂ = (M₁ × V₁) / V₂'},
+      {t:'Proses Substitusi', b:'M₂ = (' + nf(v.m1) + ' × ' + nf(v.v1) + ') / ' + nf(v.v2) + '<br>M₂ = ' + nf(v.m1 * v.v1) + ' / ' + nf(v.v2) + ' = ' + nf(m2) + ' M<br>Volume pelarut ditambahkan = ' + nf(v.v2) + ' − ' + nf(v.v1) + ' = ' + nf(tambah) + ' mL'}
+    ],
+    label:'Hasil Akhir — Molaritas Setelah Pengenceran', result: nf(m2) + ' M'
+  };
+}
+},
+
+/* --- 6. Kc --- */
+{
+id:'kc', topic:'Kesetimbangan Kimia', name:'6. Tetapan Kesetimbangan Kc',
+desc:'Kc = ([C]^c × [D]^d) / ([A]^a × [B]^b)',
+fields:[
+  {id:'a', label:'Koefisien a (reaktan A)', unit:'', def:1},
+  {id:'b', label:'Koefisien b (reaktan B)', unit:'', def:1},
+  {id:'c', label:'Koefisien c (produk C)', unit:'', def:1},
+  {id:'d', label:'Koefisien d (produk D)', unit:'', def:1},
+  {id:'ca', label:'[A]', unit:'M', def:0.5},
+  {id:'cb', label:'[B]', unit:'M', def:0.5},
+  {id:'cc', label:'[C]', unit:'M', def:1},
+  {id:'cd', label:'[D]', unit:'M', def:1}
+],
+calc:function(v){
+  var den = Math.pow(v.ca, v.a) * Math.pow(v.cb, v.b);
+  if(den === 0) return {error:'Konsentrasi reaktan tidak boleh 0 (pembagi nol).'};
+  var num = Math.pow(v.cc, v.c) * Math.pow(v.cd, v.d);
+  var K = num / den;
+  return {
+    steps:[
+      {t:'Diketahui', b:'a=' + nf(v.a) + ', b=' + nf(v.b) + ', c=' + nf(v.c) + ', d=' + nf(v.d) + '<br>[A]=' + nf(v.ca) + ' M, [B]=' + nf(v.cb) + ' M, [C]=' + nf(v.cc) + ' M, [D]=' + nf(v.cd) + ' M'},
+      {t:'Rumus', b:'Kc = ([C]<sup>c</sup> × [D]<sup>d</sup>) / ([A]<sup>a</sup> × [B]<sup>b</sup>)'},
+      {t:'Proses Substitusi', b:'Pembilang = (' + nf(v.cc) + ')<sup>' + nf(v.c) + '</sup> × (' + nf(v.cd) + ')<sup>' + nf(v.d) + '</sup> = ' + nf(num) + '<br>Penyebut = (' + nf(v.ca) + ')<sup>' + nf(v.a) + '</sup> × (' + nf(v.cb) + ')<sup>' + nf(v.b) + '</sup> = ' + nf(den) + '<br>Kc = ' + nf(num) + ' / ' + nf(den) + ' = ' + nf(K)}
+    ],
+    label:'Hasil Akhir — Kc', result:'Kc = ' + nf(K)
+  };
+}
+},
+
+/* --- 7. Kp dari Kc --- */
+{
+id:'kp', topic:'Kesetimbangan Kimia', name:'7. Kp dari Kc',
+desc:'Kp = Kc × (R × T)^Δn',
+fields:[
+  {id:'kc', label:'Nilai Kc', unit:'', def:0.5},
+  {id:'t', label:'Suhu', unit:'°C', def:500},
+  {id:'dn', label:'Δn (mol gas produk − reaktan)', unit:'', def:-2}
+],
+calc:function(v){
+  var T = v.t + 273.15;
+  var RT = 0.08206 * T;
+  var Kp = v.kc * Math.pow(RT, v.dn);
+  return {
+    steps:[
+      {t:'Diketahui', b:'Kc = ' + nf(v.kc) + ', T = ' + nf(v.t) + ' °C, Δn = ' + nf(v.dn) + ', R = 0,08206 L·atm/(mol·K)'},
+      {t:'Rumus', b:'T(K) = °C + 273,15<br>Kp = Kc × (R × T)<sup>Δn</sup>'},
+      {t:'Proses Substitusi', b:'T = ' + nf(v.t) + ' + 273,15 = ' + nf(T,2) + ' K<br>R×T = 0,08206 × ' + nf(T,2) + ' = ' + nf(RT,4) + '<br>Kp = ' + nf(v.kc) + ' × (' + nf(RT,4) + ')<sup>' + nf(v.dn) + '</sup> = ' + nf(Kp,6)}
+    ],
+    label:'Hasil Akhir — Kp', result:'Kp = ' + nf(Kp,6)
+  };
+}
+},
+
+/* --- 8. Q vs K --- */
+{
+id:'qk', topic:'Kesetimbangan Kimia', name:'8. Arah Pergeseran (Q vs K)',
+desc:'Bandingkan kuosien reaksi Q dengan tetapan K',
+fields:[
+  {id:'q', label:'Nilai Q (kuosien reaksi)', unit:'', def:1},
+  {id:'k', label:'Nilai K (tetapan kesetimbangan)', unit:'', def:4}
+],
+calc:function(v){
+  var arah, ket;
+  if(Math.abs(v.q - v.k) < 1e-12){
+    arah = 'SISTEM SUDAH SETIMBANG';
+    ket = 'Q = K, sehingga tidak terjadi pergeseran.';
+  } else if(v.q < v.k){
+    arah = 'BERGESER KE KANAN (MAJU)';
+    ket = 'Q < K → produk masih sedikit, reaksi maju membentuk lebih banyak produk.';
+  } else {
+    arah = 'BERGESER KE KIRI (BALIK)';
+    ket = 'Q > K → produk berlebih, reaksi balik membentuk kembali reaktan.';
+  }
+  return {
+    steps:[
+      {t:'Diketahui', b:'Q = ' + nf(v.q) + ', K = ' + nf(v.k)},
+      {t:'Rumus', b:'Bandingkan Q dengan K:<br>Q &lt; K → kanan<br>Q = K → setimbang<br>Q &gt; K → kiri'},
+      {t:'Proses Substitusi', b:'Q = ' + nf(v.q) + ' dan K = ' + nf(v.k) + '<br>' + ket}
+    ],
+    label:'Hasil Akhir — Arah Pergeseran', result: arah
+  };
+}
+},
+
+/* --- 9. pH Asam Kuat --- */
+{
+id:'phak', topic:'Asam Basa', name:'9. pH Asam Kuat',
+desc:'[H⁺] = a × M, pH = −log[H⁺]',
+fields:[
+  {id:'m', label:'Konsentrasi asam', unit:'M', def:0.01},
+  {id:'a', label:'Jumlah ion H⁺ (valensi)', unit:'', def:1}
+],
+calc:function(v){
+  if(v.m <= 0) return {error:'Konsentrasi harus lebih besar dari 0.'};
+  var h = v.a * v.m;
+  var pH = -Math.log10(h);
+  return {
+    steps:[
+      {t:'Diketahui', b:'M = ' + nf(v.m) + ' M, a (jumlah H⁺) = ' + nf(v.a)},
+      {t:'Rumus', b:'[H⁺] = a × M<br>pH = −log [H⁺]'},
+      {t:'Proses Substitusi', b:'[H⁺] = ' + nf(v.a) + ' × ' + nf(v.m) + ' = ' + nf(h) + ' M<br>pH = −log(' + nf(h) + ') = ' + nf(pH,3)}
+    ],
+    label:'Hasil Akhir — pH', result:'pH = ' + nf(pH,3)
+  };
+}
+},
+
+/* --- 10. pH Asam Lemah --- */
+{
+id:'phal', topic:'Asam Basa', name:'10. pH Asam Lemah',
+desc:'[H⁺] = √(Ka × M)',
+fields:[
+  {id:'m', label:'Konsentrasi asam', unit:'M', def:0.1},
+  {id:'ka', label:'Ka', unit:'', def:0.00001}
+],
+calc:function(v){
+  if(v.m <= 0 || v.ka <= 0) return {error:'Konsentrasi dan Ka harus lebih besar dari 0.'};
+  var h = Math.sqrt(v.ka * v.m);
+  var pH = -Math.log10(h);
+  var alpha = Math.sqrt(v.ka / v.m);
+  return {
+    steps:[
+      {t:'Diketahui', b:'M = ' + nf(v.m) + ' M, Ka = ' + nf(v.ka,8)},
+      {t:'Rumus', b:'[H⁺] = √(Ka × M)<br>pH = −log [H⁺]<br>α = √(Ka / M)'},
+      {t:'Proses Substitusi', b:'Ka × M = ' + nf(v.ka,8) + ' × ' + nf(v.m) + ' = ' + nf(v.ka * v.m, 10) + '<br>[H⁺] = √(' + nf(v.ka * v.m, 10) + ') = ' + nf(h,6) + ' M<br>pH = −log(' + nf(h,6) + ') = ' + nf(pH,3) + '<br>α = √(' + nf(v.ka,8) + '/' + nf(v.m) + ') = ' + nf(alpha,6)}
+    ],
+    label:'Hasil Akhir — pH', result:'pH = ' + nf(pH,3)
+  };
+}
+},
+
+/* --- 11. pH Basa Kuat --- */
+{
+id:'phbk', topic:'Asam Basa', name:'11. pH Basa Kuat',
+desc:'[OH⁻] = b × M, pOH = −log[OH⁻], pH = 14 − pOH',
+fields:[
+  {id:'m', label:'Konsentrasi basa', unit:'M', def:0.01},
+  {id:'b', label:'Jumlah ion OH⁻ (valensi)', unit:'', def:1}
+],
+calc:function(v){
+  if(v.m <= 0) return {error:'Konsentrasi harus lebih besar dari 0.'};
+  var oh = v.b * v.m;
+  var pOH = -Math.log10(oh);
+  var pH = 14 - pOH;
+  return {
+    steps:[
+      {t:'Diketahui', b:'M = ' + nf(v.m) + ' M, b (jumlah OH⁻) = ' + nf(v.b)},
+      {t:'Rumus', b:'[OH⁻] = b × M<br>pOH = −log [OH⁻]<br>pH = 14 − pOH'},
+      {t:'Proses Substitusi', b:'[OH⁻] = ' + nf(v.b) + ' × ' + nf(v.m) + ' = ' + nf(oh) + ' M<br>pOH = −log(' + nf(oh) + ') = ' + nf(pOH,3) + '<br>pH = 14 − ' + nf(pOH,3) + ' = ' + nf(pH,3)}
+    ],
+    label:'Hasil Akhir — pH', result:'pH = ' + nf(pH,3)
+  };
+}
+},
+
+/* --- 12. pH Basa Lemah --- */
+{
+id:'phbl', topic:'Asam Basa', name:'12. pH Basa Lemah',
+desc:'[OH⁻] = √(Kb × M)',
+fields:[
+  {id:'m', label:'Konsentrasi basa', unit:'M', def:0.1},
+  {id:'kb', label:'Kb', unit:'', def:0.000018}
+],
+calc:function(v){
+  if(v.m <= 0 || v.kb <= 0) return {error:'Konsentrasi dan Kb harus lebih besar dari 0.'};
+  var oh = Math.sqrt(v.kb * v.m);
+  var pOH = -Math.log10(oh);
+  var pH = 14 - pOH;
+  return {
+    steps:[
+      {t:'Diketahui', b:'M = ' + nf(v.m) + ' M, Kb = ' + nf(v.kb,8)},
+      {t:'Rumus', b:'[OH⁻] = √(Kb × M)<br>pOH = −log [OH⁻]<br>pH = 14 − pOH'},
+      {t:'Proses Substitusi', b:'Kb × M = ' + nf(v.kb,8) + ' × ' + nf(v.m) + ' = ' + nf(v.kb * v.m, 10) + '<br>[OH⁻] = √(' + nf(v.kb * v.m, 10) + ') = ' + nf(oh,6) + ' M<br>pOH = −log(' + nf(oh,6) + ') = ' + nf(pOH,3) + '<br>pH = 14 − ' + nf(pOH,3) + ' = ' + nf(pH,3)}
+    ],
+    label:'Hasil Akhir — pH', result:'pH = ' + nf(pH,3)
+  };
+}
+},
+
+/* --- 13. Buffer Asam --- */
+{
+id:'bufa', topic:'Buffer & Titrasi', name:'13. pH Buffer Asam',
+desc:'pH = pKa + log([A⁻] / [HA])',
+fields:[
+  {id:'ha', label:'Konsentrasi asam lemah [HA]', unit:'M', def:0.1},
+  {id:'a', label:'Konsentrasi basa konjugasi [A⁻]', unit:'M', def:0.1},
+  {id:'ka', label:'Ka asam lemah', unit:'', def:0.000018}
+],
+calc:function(v){
+  if(v.ha <= 0 || v.a <= 0 || v.ka <= 0) return {error:'Semua nilai harus lebih besar dari 0.'};
+  var pKa = -Math.log10(v.ka);
+  var rasio = v.a / v.ha;
+  var pH = pKa + Math.log10(rasio);
+  return {
+    steps:[
+      {t:'Diketahui', b:'[HA] = ' + nf(v.ha) + ' M, [A⁻] = ' + nf(v.a) + ' M, Ka = ' + nf(v.ka,8)},
+      {t:'Rumus', b:'pKa = −log Ka<br>pH = pKa + log ([A⁻] / [HA])'},
+      {t:'Proses Substitusi', b:'pKa = −log(' + nf(v.ka,8) + ') = ' + nf(pKa,3) + '<br>[A⁻]/[HA] = ' + nf(v.a) + '/' + nf(v.ha) + ' = ' + nf(rasio) + '<br>log(' + nf(rasio) + ') = ' + nf(Math.log10(rasio),4) + '<br>pH = ' + nf(pKa,3) + ' + (' + nf(Math.log10(rasio),4) + ') = ' + nf(pH,3)}
+    ],
+    label:'Hasil Akhir — pH Buffer', result:'pH = ' + nf(pH,3)
+  };
+}
+},
+
+/* --- 14. Buffer Basa --- */
+{
+id:'bufb', topic:'Buffer & Titrasi', name:'14. pH Buffer Basa',
+desc:'pOH = pKb + log([BH⁺]/[B]), pH = 14 − pOH',
+fields:[
+  {id:'b', label:'Konsentrasi basa lemah [B]', unit:'M', def:0.1},
+  {id:'bh', label:'Konsentrasi asam konjugasi [BH⁺]', unit:'M', def:0.1},
+  {id:'kb', label:'Kb basa lemah', unit:'', def:0.000018}
+],
+calc:function(v){
+  if(v.b <= 0 || v.bh <= 0 || v.kb <= 0) return {error:'Semua nilai harus lebih besar dari 0.'};
+  var pKb = -Math.log10(v.kb);
+  var rasio = v.bh / v.b;
+  var pOH = pKb + Math.log10(rasio);
+  var pH = 14 - pOH;
+  return {
+    steps:[
+      {t:'Diketahui', b:'[B] = ' + nf(v.b) + ' M, [BH⁺] = ' + nf(v.bh) + ' M, Kb = ' + nf(v.kb,8)},
+      {t:'Rumus', b:'pKb = −log Kb<br>pOH = pKb + log ([BH⁺] / [B])<br>pH = 14 − pOH'},
+      {t:'Proses Substitusi', b:'pKb = −log(' + nf(v.kb,8) + ') = ' + nf(pKb,3) + '<br>[BH⁺]/[B] = ' + nf(v.bh) + '/' + nf(v.b) + ' = ' + nf(rasio) + '<br>pOH = ' + nf(pKb,3) + ' + (' + nf(Math.log10(rasio),4) + ') = ' + nf(pOH,3) + '<br>pH = 14 − ' + nf(pOH,3) + ' = ' + nf(pH,3)}
+    ],
+    label:'Hasil Akhir — pH Buffer', result:'pH = ' + nf(pH,3)
+  };
+}
+},
+
+/* --- 15. Titrasi --- */
+{
+id:'titrasi', topic:'Buffer & Titrasi', name:'15. Titik Ekuivalen Titrasi',
+desc:'a × M_asam × V_asam = b × M_basa × V_basa',
+fields:[
+  {id:'ma', label:'Molaritas asam', unit:'M', def:0.1},
+  {id:'va', label:'Volume asam', unit:'mL', def:25},
+  {id:'a', label:'Valensi asam (jumlah H⁺)', unit:'', def:2},
+  {id:'mb', label:'Molaritas basa', unit:'M', def:0.2},
+  {id:'b', label:'Valensi basa (jumlah OH⁻)', unit:'', def:1}
+],
+calc:function(v){
+  if(v.mb <= 0 || v.b <= 0) return {error:'Molaritas basa dan valensi basa harus lebih besar dari 0.'};
+  var kiri = v.a * v.ma * v.va;
+  var vb = kiri / (v.b * v.mb);
+  return {
+    steps:[
+      {t:'Diketahui', b:'M asam = ' + nf(v.ma) + ' M, V asam = ' + nf(v.va) + ' mL, a = ' + nf(v.a) + '<br>M basa = ' + nf(v.mb) + ' M, b = ' + nf(v.b)},
+      {t:'Rumus', b:'a × M<sub>asam</sub> × V<sub>asam</sub> = b × M<sub>basa</sub> × V<sub>basa</sub><br>V<sub>basa</sub> = (a × M<sub>asam</sub> × V<sub>asam</sub>) / (b × M<sub>basa</sub>)'},
+      {t:'Proses Substitusi', b:'Sisi asam = ' + nf(v.a) + ' × ' + nf(v.ma) + ' × ' + nf(v.va) + ' = ' + nf(kiri) + '<br>V basa = ' + nf(kiri) + ' / (' + nf(v.b) + ' × ' + nf(v.mb) + ')<br>V basa = ' + nf(kiri) + ' / ' + nf(v.b * v.mb) + ' = ' + nf(vb) + ' mL'}
+    ],
+    label:'Hasil Akhir — Volume Basa pada Titik Ekuivalen', result: nf(vb) + ' mL'
+  };
+}
+},
+
+/* --- 16. IHD --- */
+{
+id:'ihd', topic:'Kimia Organik', name:'16. Derajat Ketidakjenuhan (IHD)',
+desc:'IHD = (2C + 2 + N − H − X) / 2',
+fields:[
+  {id:'c', label:'Jumlah atom C', unit:'', def:6},
+  {id:'h', label:'Jumlah atom H', unit:'', def:6},
+  {id:'n', label:'Jumlah atom N', unit:'', def:0},
+  {id:'x', label:'Jumlah atom halogen (F/Cl/Br/I)', unit:'', def:0}
+],
+calc:function(v){
+  var ihd = (2 * v.c + 2 + v.n - v.h - v.x) / 2;
+  if(ihd < 0) return {error:'Hasil IHD negatif — periksa kembali jumlah atom.'};
+  var ket;
+  if(ihd === 0) ket = 'Senyawa jenuh (tidak ada cincin / ikatan π).';
+  else if(ihd === 1) ket = 'Terdapat 1 ikatan rangkap dua ATAU 1 cincin.';
+  else ket = 'Total ' + nf(ihd) + ' derajat ketidakjenuhan (kombinasi ikatan π dan/atau cincin).';
+  return {
+    steps:[
+      {t:'Diketahui', b:'C = ' + nf(v.c) + ', H = ' + nf(v.h) + ', N = ' + nf(v.n) + ', X = ' + nf(v.x)},
+      {t:'Rumus', b:'IHD = (2C + 2 + N − H − X) / 2'},
+      {t:'Proses Substitusi', b:'IHD = (2(' + nf(v.c) + ') + 2 + ' + nf(v.n) + ' − ' + nf(v.h) + ' − ' + nf(v.x) + ') / 2<br>IHD = (' + nf(2 * v.c) + ' + 2 + ' + nf(v.n) + ' − ' + nf(v.h) + ' − ' + nf(v.x) + ') / 2<br>IHD = ' + nf(2 * v.c + 2 + v.n - v.h - v.x) + ' / 2 = ' + nf(ihd) + '<br>' + ket}
+    ],
+    label:'Hasil Akhir — IHD', result:'IHD = ' + nf(ihd)
+  };
+}
+}
+];
+
+/* ---------- RENDER SELECT KALKULATOR ---------- */
+(function buildCalcSelect(){
+  var sel = document.getElementById('calcSelect');
+  var topics = [];
+  CALCS.forEach(function(c){
+    if(topics.indexOf(c.topic) === -1) topics.push(c.topic);
+  });
+  topics.forEach(function(t){
+    var g = document.createElement('optgroup');
+    g.label = t;
+    CALCS.forEach(function(c){
+      if(c.topic === t){
+        var o = document.createElement('option');
+        o.value = c.id;
+        o.textContent = c.name;
+        g.appendChild(o);
+      }
+    });
+    sel.appendChild(g);
+  });
+  sel.addEventListener('change', buildCalcFields);
+  buildCalcFields();
+})();
+
+function getCurrentCalc(){
+  var id = document.getElementById('calcSelect').value;
+  for(var i=0;i<CALCS.length;i++) if(CALCS[i].id === id) return CALCS[i];
+  return CALCS[0];
+}
+
+function buildCalcFields(){
+  var c = getCurrentCalc();
+  document.getElementById('calcDesc').textContent = c.desc;
+  var box = document.getElementById('calcFields');
+  box.innerHTML = '';
+  c.fields.forEach(function(f){
+    var d = document.createElement('div');
+    d.className = 'field';
+    var l = document.createElement('label');
+    l.textContent = f.label + (f.unit ? ' (' + f.unit + ')' : '');
+    var inp = document.createElement('input');
+    inp.id = 'in_' + f.id;
+    inp.type = 'number';
+    inp.step = 'any';
+    inp.placeholder = '0';
+    if(f.def !== undefined) inp.value = f.def;
+    d.appendChild(l);
+    d.appendChild(inp);
+    box.appendChild(d);
+  });
+  document.getElementById('calcResult').innerHTML = '';
+}
+
+document.getElementById('calcRun').addEventListener('click', function(){
+  var c = getCurrentCalc();
+  var v = {};
+  var ok = true;
+  c.fields.forEach(function(f){
+    var el = document.getElementById('in_' + f.id);
+    var val = parseFloat(el.value);
+    if(isNaN(val)){ ok = false; }
+    v[f.id] = val;
+  });
+  if(!ok){
+    document.getElementById('calcResult').innerHTML = '<div class="err">⚠ Semua kolom harus diisi dengan angka yang valid.</div>';
+    return;
+  }
+  var out;
+  try{ out = c.calc(v); }
+  catch(e){
+    document.getElementById('calcResult').innerHTML = '<div class="err">Terjadi kesalahan: ' + e.message + '</div>';
+    return;
+  }
+  if(out.error){
+    document.getElementById('calcResult').innerHTML = '<div class="err">⚠ ' + out.error + '</div>';
+    return;
+  }
+  var h = '<div style="margin-top:22px">';
+  h += '<h3 style="font-size:.95rem;color:#7DD3FC;margin-bottom:14px;letter-spacing:.04em">📋 LANGKAH-LANGKAH PERHITUNGAN</h3>';
+  out.steps.forEach(function(s){
+    h += '<div class="step"><h5>' + s.t + '</h5><p>' + s.b + '</p></div>';
+  });
+  h += '<div class="result-box"><div class="lbl">' + out.label + '</div><div class="val">' + out.result + '</div></div>';
+  h += '</div>';
+  document.getElementById('calcResult').innerHTML = h;
+});
+
+document.getElementById('calcReset').addEventListener('click', buildCalcFields);
+
+/* ==========================================================
+   PRACTICUM ANALYSIS
+   ========================================================== */
+var PRACTICUM = [
+{
+no:1, topic:'Larutan &amp; Konsentrasi',
+title:'Uji Daya Hantar Listrik & Pembuatan Larutan di Labu Takar',
+data:[
+'Glukosa 0,1 M → lampu <b>mati</b>, tidak ada gelembung gas.',
+'CH₃COOH 0,1 M → lampu <b>redup/mati</b>, gelembung gas <b>sedikit</b>.',
+'NaCl 0,1 M → lampu <b>terang</b>, gelembung gas <b>banyak</b>.',
+'Pembuatan 100 mL NaCl 0,1 M: massa NaCl = 0,1 mol/L × 0,1 L × 58,5 g/mol = <b>0,585 g</b>.'
+],
+analisis:'Perbedaan nyala lampu dan jumlah gelembung menunjukkan perbedaan jumlah ion bebas dalam larutan. Glukosa adalah senyawa nonelektrolit yang tidak terionisasi (α = 0), sehingga tidak ada ion pembawa muatan. CH₃COOH adalah elektrolit lemah yang hanya terionisasi sebagian (0 < α < 1), sehingga jumlah ionnya sedikit dan daya hantar lemah. NaCl adalah elektrolit kuat yang terionisasi sempurna (α ≈ 1), menghasilkan banyak ion Na⁺ dan Cl⁻ sehingga daya hantarnya besar.',
+teori:'Daya hantar listrik larutan bergantung pada <b>jumlah ion bebas</b> dan <b>derajat ionisasi (α)</b>. Elektrolit kuat α ≈ 1, elektrolit lemah 0 < α < 1, nonelektrolit α = 0. Pada pembuatan larutan di labu takar, zat ditimbang sesuai perhitungan mol, dilarutkan sebagian, lalu ditepatkan sampai tanda batas — volume akhir (bukan volume pelarut) yang menentukan molaritas.',
+kesimpulan:'Urutan daya hantar: NaCl (kuat) > CH₃COOH (lemah) > glukosa (nonelektrolit). Pembuatan larutan dengan konsentrasi tepat memerlukan penimbangan sesuai perhitungan mol dan penepatkan volume hingga tanda batas pada labu takar.'
+},
+{
+no:2, topic:'Kesetimbangan Kimia',
+title:'Pergeseran Kesetimbangan pada Sistem Besi(III) Tiosianat',
+data:[
+'Larutan Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺ berwarna <b>merah</b> (warna khas kompleks).',
+'Ditambah FeCl₃ → warna merah <b>semakin pekat</b>.',
+'Ditambah NaOH → warna merah <b>memudar</b> dan terbentuk endapan cokelat Fe(OH)₃.',
+'Ditambah air (pengenceran) → warna merah <b>memudar</b>.',
+'Pada sistem Co(H₂O)₆²⁺ (pink) ⇌ CoCl₄²⁻ (biru) yang endoterm: dipanaskan → larutan menjadi <b>biru</b>; didinginkan → kembali <b>pink</b>.'
+],
+analisis:'Penambahan FeCl₃ menambah konsentrasi ion Fe³⁺ (reaktan), sehingga menurut Asas Le Châtelier kesetimbangan bergeser ke kanan dan FeSCN²⁺ bertambah — warna merah makin pekat. Penambahan NaOH mengendapkan Fe³⁺ sebagai Fe(OH)₃, sehingga konsentrasi reaktan berkurang; kesetimbangan bergeser ke kiri dan warna merah memudar. Pengenceran menurunkan konsentrasi semua spesi; karena sisi kanan reaksi memiliki jumlah partikel lebih sedikit, kesetimbangan bergeser ke sisi dengan partikel lebih banyak sehingga warna memudar. Pada sistem kobalt, pemanasan menggeser kesetimbangan ke arah endoterm (pembentukan CoCl₄²⁻ yang biru), sedangkan pendinginan menggesernya ke arah eksoterm (kembali pink).',
+teori:'<b>Asas Le Châtelier</b>: sistem setimbang yang diberi gangguan akan menggeser kesetimbangan untuk mengurangi gangguan tersebut. Penambahan reaktan → geser ke kanan; pengurangan reaktan → geser ke kiri. Perubahan suhu menggeser reaksi ke arah endoterm bila suhu dinaikkan, dan ke arah eksoterm bila suhu diturunkan. Perubahan suhu adalah satu-satunya gangguan yang mengubah nilai K.',
+kesimpulan:'Arah pergeseran kesetimbangan dapat diprediksi dengan Asas Le Châtelier. Penambahan Fe³⁺ menggeser ke kanan (warna makin merah), pengurangan Fe³⁺ menggeser ke kiri (warna memudar), dan kenaikan suhu menggeser sistem kobalt ke arah endoterm (biru).'
+},
+{
+no:3, topic:'Asam Basa',
+title:'Perbandingan pH Asam Kuat dan Asam Lemah pada Konsentrasi Sama',
+data:[
+'HCl 0,1 M → pH terukur ≈ <b>1,0</b>.',
+'CH₃COOH 0,1 M (Ka = 1,8 × 10⁻⁵) → pH terukur ≈ <b>2,87</b>.',
+'NaOH 0,1 M → pH terukur ≈ <b>13,0</b>.',
+'Uji lakmus: HCl dan CH₃COOH sama-sama memerahkan lakmus biru, tetapi HCl memerahkan lebih kuat.'
+],
+analisis:'Kedua asam memiliki konsentrasi 0,1 M, tetapi pH-nya berbeda jauh. HCl adalah asam kuat yang terionisasi sempurna, sehingga [H⁺] = 0,1 M dan pH = 1. CH₃COOH adalah asam lemah yang hanya terionisasi sebagian; [H⁺] = √(Ka × M) = √(1,8 × 10⁻⁵ × 0,1) ≈ 1,34 × 10⁻³ M, sehingga pH ≈ 2,87. Derajat ionisasinya α = √(Ka/M) ≈ 1,34 × 10⁻² atau sekitar 1,3%. Ini membuktikan bahwa konsentrasi sama tidak menjamin pH sama — kekuatan asam sangat menentukan.',
+teori:'pH = −log[H⁺]. Asam kuat: [H⁺] = a × M. Asam lemah: [H⁺] = √(Ka × M). Basa kuat: [OH⁻] = b × M, pH = 14 − pOH. Semakin besar Ka, semakin besar derajat ionisasi dan semakin kecil pH.',
+kesimpulan:'Pada konsentrasi sama, asam kuat memiliki pH jauh lebih rendah daripada asam lemah karena ionisasinya sempurna. Kekuatan asam ditentukan oleh nilai Ka dan derajat ionisasi, bukan hanya oleh konsentrasinya.'
+},
+{
+no:4, topic:'Buffer &amp; Titrasi',
+title:'Ketahanan pH Larutan Penyangga dan Titrasi Asam–Basa',
+data:[
+'Larutan buffer CH₃COOH/CH₃COONa → pH awal <b>4,74</b>.',
+'Ditambah 5 tetes HCl 0,1 M → pH menjadi <b>4,72</b> (perubahan sangat kecil).',
+'Ditambah 5 tetes NaOH 0,1 M → pH menjadi <b>4,76</b> (perubahan sangat kecil).',
+'Air murni dengan perlakuan sama → pH berubah drastis dari 7 menjadi ≈ 3 atau ≈ 11.',
+'Titrasi 20 mL HCl 0,1 M dengan NaOH 0,1 M: titik ekuivalen tercapai pada <b>20 mL</b> NaOH.',
+'Indikator fenolftalein mulai berubah merah muda pada penambahan NaOH mendekati 20 mL (pH ≈ 8,2–10).'
+],
+analisis:'Larutan buffer mengandung CH₃COOH (asam lemah) dan CH₃COO⁻ (basa konjugasi). Ketika HCl ditambahkan, ion H⁺ dari HCl dinetralkan oleh CH₃COO⁻ membentuk CH₃COOH, sehingga pH hampir tidak berubah. Sebaliknya, ketika NaOH ditambahkan, ion OH⁻ dinetralkan oleh CH₃COOH membentuk CH₃COO⁻ dan air, sehingga pH pun tetap stabil. Air murni tidak memiliki komponen penahan seperti itu, sehingga penambahan sedikit asam atau basa langsung mengubah pH secara drastis. Pada titrasi, titik ekuivalen tercapai ketika mol ekuivalen HCl sama dengan mol ekuivalen NaOH, yaitu 20 mL × 0,1 M = 20 mL × 0,1 M. Karena HCl dan NaOH sama-sama kuat, pH titik ekuivalen = 7; fenolftalein baru berubah warna pada pH > 8,2 sehingga perubahan warna terjadi sedikit setelah titik ekuivalen.',
+teori:'Buffer asam: pH = pKa + log([A⁻]/[HA]). Buffer basa: pOH = pKb + log([BH⁺]/[B]). Titik ekuivalen titrasi: a × M<sub>asam</sub> × V<sub>asam</sub> = b × M<sub>basa</sub> × V<sub>basa</sub>. Indikator dipilih berdasarkan trayek pH-nya yang mencakup pH titik ekuivalen.',
+kesimpulan:'Larutan buffer mampu mempertahankan pH terhadap penambahan asam atau basa dalam jumlah kecil, sedangkan air murni tidak. Pada titrasi HCl–NaOH, titik ekuivalen tercapai pada volume NaOH yang setara mol ekuivalennya, dan indikator fenolftalein memberikan perubahan warna yang jelas.'
+},
+{
+no:5, topic:'Kimia Organik',
+title:'Uji Ikatan Rangkap dan Identifikasi Gugus Fungsi',
+data:[
+'Sampel A (heksana) + air bromin → warna merah-cokelat <b>tidak memudar</b>.',
+'Sampel B (heksena) + air bromin → warna merah-cokelat <b>memudar</b> dalam beberapa detik.',
+'Sampel B + larutan KMnO₄ encer → warna ungu <b>memudar</b> dan terbentuk endapan cokelat MnO₂.',
+'Sampel C (etanol) + logam Na → terbentuk <b>gelembung gas</b> H₂.',
+'Sampel D (asam asetat) + NaHCO₃ → terbentuk <b>gelembung gas</b> CO₂.'
+],
+analisis:'Heksana adalah alkana (hanya ikatan tunggal), sehingga tidak dapat mengadisi Br₂ dan warna air bromin tetap. Heksena memiliki ikatan rangkap dua C=C yang dapat mengalami reaksi <b>adisi</b> terhadap Br₂, sehingga Br₂ terpakai dan warna larutan memudar. Uji dengan KMnO₄ juga mengonfirmasi adanya ikatan rangkap melalui reaksi oksidasi yang menghasilkan MnO₂. Pada etanol, gugus –OH (hidroksil) bereaksi dengan logam natrium membentuk natrium etoksida dan gas H₂. Pada asam asetat, gugus –COOH (karboksil) bersifat asam dan bereaksi dengan NaHCO₃ menghasilkan CO₂.',
+teori:'Alkana jenuh → reaksi substitusi. Alkena dan alkuna memiliki ikatan π yang reaktif → reaksi adisi (mis. adisi Br₂). Uji air bromin dan KMnO₄ adalah uji kualitatif untuk ikatan rangkap. Identifikasi gugus fungsi: –OH (alkohol) bereaksi dengan Na menghasilkan H₂; –COOH (asam karboksilat) bereaksi dengan NaHCO₃ menghasilkan CO₂.',
+kesimpulan:'Heksena mengandung ikatan rangkap yang ditandai dengan memudarnya air bromin dan KMnO₄, sedangkan heksana tidak. Etanol teridentifikasi sebagai alkohol melalui reaksi dengan Na, dan asam asetat teridentifikasi sebagai asam karboksilat melalui reaksi dengan NaHCO₃.'
+}
+];
+
+(function renderPracticum(){
+  var box = document.getElementById('practicumList');
+  PRACTICUM.forEach(function(c){
+    var card = document.createElement('div');
+    card.className = 'card';
+    var h = '';
+    h += '<div class="case-head"><div class="case-num">' + c.no + '</div><div><div class="sub">' + c.topic + '</div><h3>' + c.title + '</h3></div></div>';
+    h += '<div class="case-part"><h4>📊 Data Pengamatan</h4><ul>';
+    c.data.forEach(function(d){ h += '<li>' + d + '</li>'; });
+    h += '</ul></div>';
+    h += '<div class="case-part"><h4>🔍 Analisis Fenomena</h4><p>' + c.analisis + '</p></div>';
+    h += '<div class="case-part"><h4>📖 Hubungan dengan Teori</h4><p>' + c.teori + '</p></div>';
+    h += '<div class="conclusion"><h4>✅ Kesimpulan</h4><p>' + c.kesimpulan + '</p></div>';
+    card.innerHTML = h;
+    box.appendChild(card);
+  });
+})();
+
+/* ==========================================================
+   BANK SOAL UAS
+   ========================================================== */
+var QUESTIONS = [
+/* TOPIK 1 */
+{topic:'Larutan & Konsentrasi', q:'Larutan yang dapat menghantarkan listrik karena zat terlarutnya terionisasi sempurna adalah …',
+ opts:['Larutan glukosa','Larutan urea','Larutan NaCl','Larutan etanol'], ans:2,
+ exp:'NaCl adalah elektrolit kuat yang terionisasi sempurna menjadi Na⁺ dan Cl⁻, sehingga banyak ion bebas dan daya hantar listriknya kuat. Glukosa, urea, dan etanol adalah nonelektrolit.'},
+
+{topic:'Larutan & Konsentrasi', q:'Sebanyak 4 g NaOH (Mr = 40 g/mol) dilarutkan dalam air hingga volume 250 mL. Molaritas larutan tersebut adalah …',
+ opts:['0,1 M','0,4 M','1,0 M','4,0 M'], ans:1,
+ exp:'n = massa/Mr = 4/40 = 0,1 mol. V = 250 mL = 0,25 L. M = n/V = 0,1/0,25 = 0,4 M.'},
+
+{topic:'Larutan & Konsentrasi', q:'50 mL larutan H₂SO₄ 0,2 M diencerkan dengan air hingga volume 200 mL. Konsentrasi larutan setelah pengenceran adalah …',
+ opts:['0,05 M','0,10 M','0,40 M','0,80 M'], ans:0,
+ exp:'M₁V₁ = M₂V₂ → 0,2 × 50 = M₂ × 200 → M₂ = 10/200 = 0,05 M. Mol zat terlarut tetap, volume bertambah 4 kali sehingga konsentrasi menjadi 1/4 nya.'},
+
+{topic:'Larutan & Konsentrasi', q:'Campuran terdiri atas 2 mol metanol dan 3 mol air. Fraksi mol metanol dalam campuran tersebut adalah …',
+ opts:['0,20','0,40','0,60','0,67'], ans:1,
+ exp:'X_metanol = n_metanol/(n_metanol + n_air) = 2/(2+3) = 2/5 = 0,4. Fraksi mol air = 0,6 dan jumlah keduanya = 1.'},
+
+{topic:'Larutan & Konsentrasi', q:'Menurut Hukum Henry, kelarutan suatu gas dalam cairan berbanding lurus dengan …',
+ opts:['Suhu larutan','Volume pelarut','Tekanan parsial gas di atas larutan','Massa jenis pelarut'], ans:2,
+ exp:'Hukum Henry: C = k × P. Kelarutan gas (C) berbanding lurus dengan tekanan parsial gas (P) di atas permukaan larutan. Kenaikan tekanan membuat lebih banyak gas larut.'},
+
+/* TOPIK 2 */
+{topic:'Kesetimbangan Kimia', q:'Pada penulisan tetapan kesetimbangan Kc untuk reaksi CaCO₃(s) ⇌ CaO(s) + CO₂(g), zat yang TIDAK dimasukkan ke dalam rumusan adalah …',
+ opts:['CO₂(g) saja','CaO(s) saja','CaCO₃(s) dan CaO(s)','Semua zat dimasukkan'], ans:2,
+ exp:'Zat padat murni (s) dan cairan murni (l) memiliki aktivitas = 1 sehingga tidak dimasukkan ke rumusan Kc. Untuk reaksi tersebut, Kc = [CO₂].'},
+
+{topic:'Kesetimbangan Kimia', q:'Reaksi N₂(g) + 3H₂(g) ⇌ 2NH₃(g) memiliki Kc = 0,5 pada 500 K. Nilai Δn untuk hubungan Kp = Kc(RT)^Δn adalah …',
+ opts:['+2','−2','+4','−4'], ans:1,
+ exp:'Δn = jumlah mol gas produk − jumlah mol gas reaktan = 2 − (1 + 3) = 2 − 4 = −2. Hanya zat berwujud gas yang dihitung.'},
+
+{topic:'Kesetimbangan Kimia', q:'Suatu reaksi kesetimbangan A ⇌ B memiliki K = 8. Jika reaksi tersebut dibalik menjadi B ⇌ A, maka nilai tetapan kesetimbangannya menjadi …',
+ opts:['8','−8','1/8','64'], ans:2,
+ exp:'Jika reaksi dibalik, maka K\' = 1/K = 1/8 = 0,125. Aturan ini berlaku karena posisi produk dan reaktan bertukar.'},
+
+{topic:'Kesetimbangan Kimia', q:'Suatu sistem kesetimbangan memiliki Q = 1 dan K = 4. Arah pergeseran kesetimbangan yang terjadi adalah …',
+ opts:['Bergeser ke kiri (ke arah reaktan)','Bergeser ke kanan (ke arah produk)','Tidak terjadi pergeseran','Reaksi berhenti'], ans:1,
+ exp:'Karena Q < K, jumlah produk masih lebih sedikit daripada yang seharusnya pada kesetimbangan. Sistem bergeser ke kanan (maju) untuk menambah produk hingga Q = K.'},
+
+{topic:'Kesetimbangan Kimia', q:'Pengaruh penambahan katalis pada sistem kesetimbangan adalah …',
+ opts:['Menggeser kesetimbangan ke kanan','Menggeser kesetimbangan ke kiri','Mempercepat tercapainya kesetimbangan tanpa mengubah posisi kesetimbangan','Mengubah nilai tetapan kesetimbangan K'], ans:2,
+ exp:'Katalis menurunkan energi aktivasi sehingga reaksi maju dan balik sama-sama dipercepat. Kesetimbangan tercapai lebih cepat, tetapi posisi kesetimbangan dan nilai K tidak berubah.'},
+
+/* TOPIK 3 */
+{topic:'Asam Basa', q:'Menurut teori Brønsted–Lowry, asam adalah zat yang …',
+ opts:['Menghasilkan ion OH⁻ dalam air','Menerima pasangan elektron bebas','Mendonorkan proton (H⁺)','Menghasilkan ion H⁺ hanya dalam air'], ans:2,
+ exp:'Brønsted–Lowry mendefinisikan asam sebagai donor proton (H⁺) dan basa sebagai akseptor proton. Pilihan "menghasilkan ion H⁺ dalam air" adalah definisi Arrhenius, dan "menerima pasangan elektron" adalah definisi asam Lewis.'},
+
+{topic:'Asam Basa', q:'Basa konjugasi dari CH₃COOH adalah …',
+ opts:['CH₃COO⁻','H₃O⁺','CH₄','OH⁻'], ans:0,
+ exp:'Basa konjugasi terbentuk ketika asam melepas satu proton (H⁺). CH₃COOH − H⁺ = CH₃COO⁻. Pasangan konjugasi selalu berbeda satu proton.'},
+
+{topic:'Asam Basa', q:'pH larutan HCl 0,01 M adalah …',
+ opts:['1','2','12','13'], ans:1,
+ exp:'HCl adalah asam kuat dengan a = 1, sehingga [H⁺] = 1 × 0,01 = 10⁻² M. pH = −log(10⁻²) = 2.'},
+
+{topic:'Asam Basa', q:'Larutan CH₃COOH 0,1 M memiliki Ka = 1 × 10⁻⁵. pH larutan tersebut adalah …',
+ opts:['1','3','5','11'], ans:1,
+ exp:'Asam lemah: [H⁺] = √(Ka × M) = √(10⁻⁵ × 0,1) = √(10⁻⁶) = 10⁻³ M. pH = −log(10⁻³) = 3.'},
+
+{topic:'Asam Basa', q:'Hubungan pH dan pOH yang berlaku pada suhu 25 °C adalah …',
+ opts:['pH − pOH = 14','pH + pOH = 7','pH + pOH = 14','pH × pOH = 14'], ans:2,
+ exp:'Pada 25 °C, Kw = 1 × 10⁻¹⁴ sehingga pH + pOH = 14. Nilai ini dapat berubah jika suhunya berbeda karena Kw bergantung pada suhu.'},
+
+/* TOPIK 4 */
+{topic:'Buffer dan Titrasi', q:'Larutan penyangga (buffer) asam tersusun dari campuran …',
+ opts:['Asam kuat dan basa kuat','Asam lemah dan basa konjugasinya (garamnya)','Basa lemah dan asam kuat','Dua asam kuat berbeda'], ans:1,
+ exp:'Buffer asam terdiri atas asam lemah dan basa konjugasinya (biasanya berupa garamnya), misalnya CH₃COOH + CH₃COONa. Buffer basa terdiri atas basa lemah dan asam konjugasinya, misalnya NH₃ + NH₄Cl.'},
+
+{topic:'Buffer dan Titrasi', q:'Suatu buffer asam memiliki [HA] = [A⁻]. Nilai pH larutan tersebut sama dengan …',
+ opts:['pKa','14 − pKa','pKa + 1','7'], ans:0,
+ exp:'pH = pKa + log([A⁻]/[HA]). Jika [A⁻] = [HA], maka [A⁻]/[HA] = 1 dan log 1 = 0, sehingga pH = pKa.'},
+
+{topic:'Buffer dan Titrasi', q:'Sebanyak 20 mL larutan NaOH 0,1 M dititrasi dengan larutan HCl 0,05 M. Volume HCl yang diperlukan untuk mencapai titik ekuivalen adalah …',
+ opts:['10 mL','20 mL','40 mL','80 mL'], ans:2,
+ exp:'NaOH dan HCl sama-sama bervalensi 1, sehingga M₁V₁ = M₂V₂ → 0,1 × 20 = 0,05 × V → V = 2/0,05 = 40 mL.'},
+
+{topic:'Buffer dan Titrasi', q:'Titrasi antara asam lemah dan basa kuat paling tepat menggunakan indikator …',
+ opts:['Metil jingga','Metil merah','Fenolftalein','Bromtimol biru'], ans:2,
+ exp:'Titrasi asam lemah + basa kuat menghasilkan garam yang bersifat basa, sehingga pH titik ekuivalen > 7 (sekitar 8–9). Fenolftalein dengan trayek pH 8,2–10,0 paling sesuai karena perubahan warnanya terjadi di sekitar titik ekuivalen.'},
+
+{topic:'Buffer dan Titrasi', q:'Titik ekuivalen pada titrasi asam–basa tercapai ketika …',
+ opts:['Indikator mulai berubah warna','Mol ekuivalen asam sama dengan mol ekuivalen basa','Volume asam sama dengan volume basa','pH larutan tepat 7'], ans:1,
+ exp:'Titik ekuivalen adalah kondisi stoikiometri di mana mol ekuivalen H⁺ sama dengan mol ekuivalen OH⁻. pH pada titik ekuivalen tidak selalu 7 — bergantung pada kekuatan asam dan basa yang bereaksi.'},
+
+/* TOPIK 5 */
+{topic:'Kimia Organik', q:'Atom karbon memiliki keistimewaan karena memiliki …',
+ opts:['2 elektron valensi','3 elektron valensi','4 elektron valensi','6 elektron valensi'], ans:2,
+ exp:'Karbon memiliki konfigurasi 1s² 2s² 2p², sehingga terdapat 4 elektron valensi. Karena itu karbon dapat membentuk 4 ikatan kovalen dan rantai panjang (katenasi).'},
+
+{topic:'Kimia Organik', q:'Hibridisasi atom karbon pada senyawa metana (CH₄) adalah sp³ dengan geometri …',
+ opts:['Linear dengan sudut 180°','Trigonal planar dengan sudut 120°','Tetrahedral dengan sudut 109,5°','Oktahedral dengan sudut 90°'], ans:2,
+ exp:'Metana memiliki 4 ikatan tunggal (σ) sehingga atom karbonnya berhibridisasi sp³. Geometrinya tetrahedral dengan sudut ikatan 109,5°.'},
+
+{topic:'Kimia Organik', q:'Derajat ketidakjenuhan (IHD) senyawa C₆H₆ adalah …',
+ opts:['2','3','4','6'], ans:2,
+ exp:'IHD = (2C + 2 − H)/2 = (2×6 + 2 − 6)/2 = (14 − 6)/2 = 4. Benzena memiliki satu cincin dan tiga ikatan π, total 4 derajat ketidakjenuhan.'},
+
+{topic:'Kimia Organik', q:'Gugus fungsi –OH yang terikat pada atom karbon jenuh menunjukkan golongan senyawa …',
+ opts:['Aldehida','Keton','Alkohol','Asam karboksilat'], ans:2,
+ exp:'Gugus hidroksil (–OH) yang terikat pada karbon jenuh (sp³) merupakan ciri alkohol, misalnya etanol. Asam karboksilat memiliki gugus –COOH, aldehida –CHO, dan keton –CO–.'},
+
+{topic:'Kimia Organik', q:'Nama IUPAC untuk senyawa CH₃–CH₂–CH₂–OH adalah …',
+ opts:['1-propanol','2-propanol','propanal','asam propanoat'], ans:0,
+ exp:'Rantai terpanjang memiliki 3 atom karbon (propana) dan gugus –OH terletak pada karbon nomor 1, sehingga namanya 1-propanol. 2-propanol memiliki –OH pada karbon tengah.'}
+];
+
+/* ==========================================================
+   LOGIKA KUIS
+   ========================================================== */
+var quizState = { list:[], idx:0, score:0, answered:false, perTopic:{} };
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+document.getElementById('quizStart').addEventListener('click', function(){
+  var topic = document.getElementById('quizTopic').value;
+  var pool = QUESTIONS.filter(function(q){
+    return topic === 'all' || q.topic === topic;
+  });
+  if(pool.length === 0){
+    document.getElementById('quizBox').innerHTML = '<div class="err">Tidak ada soal untuk topik ini.</div>';
+    return;
+  }
+  quizState.list = shuffle(pool);
+  quizState.idx = 0;
+  quizState.score = 0;
+  quizState.answered = false;
+  quizState.perTopic = {};
+  renderQuestion();
+  document.getElementById('quizCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+function renderQuestion(){
+  var st = quizState;
+  var q = st.list[st.idx];
+  var total = st.list.length;
+  var pct = ((st.idx) / total) * 100;
+
+  var h = '';
+  h += '<div class="quiz-progress">';
+  h += '<span>Soal ' + (st.idx + 1) + ' / ' + total + '</span>';
+  h += '<div class="quiz-progress-bar"><div style="width:' + pct + '%"></div></div>';
+  h += '<span>Skor: ' + st.score + '</span>';
+  h += '</div>';
+  h += '<div class="quiz-topic">' + q.topic + '</div>';
+  h += '<div class="quiz-q">' + q.q + '</div>';
+  h += '<div class="quiz-opts" id="quizOpts">';
+  var letters = ['A','B','C','D'];
+  q.opts.forEach(function(o, i){
+    h += '<button class="quiz-opt" data-i="' + i + '"><span class="opt-letter">' + letters[i] + '</span><span>' + o + '</span></button>';
+  });
+  h += '</div>';
+  h += '<div id="quizFb"></div>';
+
+  document.getElementById('quizBox').innerHTML = h;
+
+  var opts = document.querySelectorAll('#quizOpts .quiz-opt');
+  for(var i=0;i<opts.length;i++){
+    opts[i].addEventListener('click', function(){
+      answerQuestion(parseInt(this.getAttribute('data-i'), 10));
+    });
+  }
+  quizState.answered = false;
+}
+
+function answerQuestion(chosen){
+  if(quizState.answered) return;
+  quizState.answered = true;
+
+  var q = quizState.list[quizState.idx];
+  var opts = document.querySelectorAll('#quizOpts .quiz-opt');
+  var correct = q.ans;
+  var benar = (chosen === correct);
+
+  for(var i=0;i<opts.length;i++){
+    opts[i].classList.add('disabled');
+    var idx = parseInt(opts[i].getAttribute('data-i'), 10);
+    if(idx === correct) opts[i].classList.add('correct');
+    if(idx === chosen && !benar) opts[i].classList.add('wrong');
+  }
+
+  if(benar) quizState.score++;
+  if(!quizState.perTopic[q.topic]) quizState.perTopic[q.topic] = {benar:0, total:0};
+  quizState.perTopic[q.topic].total++;
+  if(benar) quizState.perTopic[q.topic].benar++;
+
+  var fb = document.getElementById('quizFb');
+  var isLast = (quizState.idx === quizState.list.length - 1);
+  var fh = '';
+  fh += '<div class="feedback ' + (benar ? 'ok' : 'no') + '">';
+  fh += '<b>' + (benar ? '✅ Jawaban Benar' : '❌ Jawaban Kurang Tepat') + '</b>';
+  fh += '<p><b style="color:#7DD3FC">Pembahasan:</b> ' + q.exp + '</p>';
+  fh += '</div>';
+  fh += '<div class="btn-row"><button class="btn" id="quizNext">' + (isLast ? '🏁 Lihat Hasil' : 'Soal Berikutnya →') + '</button></div>';
+  fb.innerHTML = fh;
+
+  document.getElementById('quizNext').addEventListener('click', function(){
+    if(isLast){
+      showResults();
+    } else {
+      quizState.idx++;
+      renderQuestion();
+      document.getElementById('quizCard').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+}
+
+function showResults(){
+  var st = quizState;
+  var total = st.list.length;
+  var pct = Math.round((st.score / total) * 100);
+
+  var h = '';
+  h += '<div class="score-ring" style="--p:' + pct + '%"><div class="num">' + pct + '</div><div class="lbl">Skor</div></div>';
+  h += '<div style="text-align:center;margin-bottom:20px">';
+  h += '<h3 style="font-size:1.25rem;color:#F0F9FF;margin-bottom:6px">Benar ' + st.score + ' dari ' + total + ' soal</h3>';
+
+  var evaluasi;
+  if(pct >= 85) evaluasi = 'Luar biasa! Pemahamanmu sangat baik. Pertahankan dan fokus pada soal-soal hitungan yang lebih kompleks.';
+  else if(pct >= 70) evaluasi = 'Bagus! Pemahamanmu sudah kuat. Ulangi materi pada topik yang masih salah agar lebih mantap.';
+  else if(pct >= 50) evaluasi = 'Cukup. Kamu sudah memahami sebagian konsep, tetapi perlu memperbanyak latihan pada topik yang lemah.';
+  else evaluasi = 'Masih perlu belajar lagi. Baca ulang Study Materials, pelajari contoh soal, lalu ulangi latihan ini.';
+  h += '<p style="color:#93C5FD;font-size:.92rem;max-width:560px;margin:0 auto">' + evaluasi + '</p>';
+  h += '</div>';
+
+  h += '<div class="card" style="margin-bottom:18px"><h4 style="font-size:.8rem;color:#7DD3FC;text-transform:uppercase;letter-spacing:.09em;margin-bottom:12px">📊 Rincian per Topik</h4>';
+  Object.keys(st.perTopic).forEach(function(t){
+    var d = st.perTopic[t];
+    var p = Math.round((d.benar / d.total) * 100);
+    var color = p >= 80 ? '#34D399' : (p >= 60 ? '#38BDF8' : '#F87171');
+    h += '<div style="margin-bottom:11px">';
+    h += '<div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px">';
+    h += '<span style="color:#DBEAFE">' + t + '</span>';
+    h += '<span style="color:' + color + ';font-weight:700">' + d.benar + '/' + d.total + '</span>';
+    h += '</div>';
+    h += '<div class="quiz-progress-bar"><div style="width:' + p + '%;background:linear-gradient(90deg,#0284C7,' + color + ')"></div></div>';
+    h += '</div>';
+  });
+  h += '</div>';
+
+  h += '<div class="btn-row" style="justify-content:center">';
+  h += '<button class="btn" id="quizAgain">🔄 Ulangi Latihan</button>';
+  h += '<button class="btn ghost" id="quizToMat">📚 Buka Materi</button>';
+  h += '</div>';
+
+  document.getElementById('quizBox').innerHTML = h;
+
+  document.getElementById('quizAgain').addEventListener('click', function(){
+    document.getElementById('quizStart').click();
+  });
+  document.getElementById('quizToMat').addEventListener('click', function(){
+    goPage('materials');
+  });
+}
+</script>
+</body>
+</html>
